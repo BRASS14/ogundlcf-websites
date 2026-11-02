@@ -1,0 +1,546 @@
+
+/* =====================================================
+   DLCF FOOTER — COLOURFUL MODERN DESIGN
+   Navy Blue | Royal Blue | Gold | Teal | Cream
+===================================================== */
+
+.dlcf-footer {
+  position: relative;
+  overflow: hidden;
+  color: #E5EDF8;
+  background: #091B2E;
+}
+
+/* Four-colour decorative strip */
+
+.footer-colour-strip {
+  display: flex;
+  width: 100%;
+  height: 5px;
+}
+
+.footer-colour-strip span {
+  flex: 1;
+}
+
+.footer-colour-strip span:nth-child(1) {
+  background: #4169E1;
+}
+
+.footer-colour-strip span:nth-child(2) {
+  background: #D8A642;
+}
+
+.footer-colour-strip span:nth-child(3) {
+  background: #148A78;
+}
+
+.footer-colour-strip span:nth-child(4) {
+  background: #F5D98F;
+}
+
+/* Main background */
+
+.footer-main {
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at 5% 10%,
+      rgba(65, 105, 225, 0.17),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 95% 85%,
+      rgba(20, 138, 120, 0.15),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #102B46 0%, #091B2E 75%);
+}
+
+.footer-container {
+  width: min(100% - 48px, 1320px);
+  margin-inline: auto;
+}
+
+/* Main three-column layout */
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.15fr 0.8fr 1.2fr;
+  gap: 65px;
+  padding-top: 76px;
+  padding-bottom: 65px;
+}
+
+/* =====================================================
+   BRAND COLUMN
+===================================================== */
+
+.footer-brand {
+  max-width: 390px;
+}
+
+.footer-logo-link {
+  display: inline-flex;
+  margin-bottom: 22px;
+  padding: 7px;
+  background: #FFFFFF;
+  border: 2px solid #D8A642;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.footer-logo-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(216, 166, 66, 0.2);
+}
+
+.footer-logo-img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.footer-brand-title {
+  margin: 0 0 17px;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: 850;
+  line-height: 1.45;
+}
+
+.footer-brand-title span {
+  display: block;
+  color: #D8A642;
+}
+
+.footer-text {
+  margin: 0;
+  color: #B9C9DD;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.footer-motto {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 23px;
+}
+
+.footer-motto-line {
+  width: 30px;
+  height: 3px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #D8A642, #148A78);
+  border-radius: 5px;
+}
+
+.footer-motto p {
+  margin: 0;
+  color: #F5D98F;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Social media */
+
+.footer-social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 26px;
+}
+
+.footer-social-icons a {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background: rgba(234, 241, 250, 0.08);
+  border: 1px solid rgba(234, 241, 250, 0.15);
+  border-radius: 10px;
+  font-size: 17px;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.footer-social-icons a:hover {
+  color: #091B2E;
+  background: #D8A642;
+  border-color: #D8A642;
+  transform: translateY(-4px);
+}
+
+/* =====================================================
+   FOOTER COLUMNS
+===================================================== */
+
+.footer-column {
+  min-width: 0;
+}
+
+.footer-heading {
+  margin: 0 0 14px;
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.footer-heading-line {
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin-bottom: 26px;
+  background: linear-gradient(90deg, #D8A642 0%, #148A78 100%);
+  border-radius: 4px;
+}
+
+/* =====================================================
+   QUICK LINKS
+===================================================== */
+
+.footer-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #B9C9DD;
+  font-size: 13px;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.footer-link-arrow {
+  color: #D8A642;
+  font-size: 10px;
+  transition: transform 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #F5D98F;
+  transform: translateX(4px);
+}
+
+.footer-links a:hover .footer-link-arrow {
+  transform: translateX(3px);
+}
+
+/* =====================================================
+   CONTACT SECTION
+===================================================== */
+
+.footer-contact-intro {
+  margin: 0 0 23px;
+  color: #B9C9DD;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.footer-contact-icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: #102B46;
+  background: linear-gradient(135deg, #F5D98F, #D8A642);
+  border-radius: 11px;
+  font-size: 16px;
+}
+
+.footer-contact-item > div {
+  min-width: 0;
+}
+
+.footer-contact-item h5 {
+  margin: 0 0 5px;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.footer-contact-item a,
+.footer-contact-item p {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #B9C9DD;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.footer-contact-item a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-contact-item a:hover {
+  color: #F5D98F;
+}
+
+/* Contact call to action */
+
+.footer-connect-button {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 3px;
+  padding: 11px 18px;
+  color: #102B46;
+  background: linear-gradient(135deg, #F5D98F, #D8A642);
+  border: 1px solid #D8A642;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.footer-connect-button:hover {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #244F87, #4169E1);
+  transform: translateY(-2px);
+}
+
+.footer-connect-button svg {
+  transition: transform 0.2s ease;
+}
+
+.footer-connect-button:hover svg {
+  transform: translateX(3px);
+}
+
+/* =====================================================
+   COPYRIGHT BAR
+===================================================== */
+
+.footer-bottom {
+  background: #061321;
+  border-top: 1px solid rgba(234, 241, 250, 0.12);
+}
+
+.footer-bottom-inner {
+  display: flex;
+  width: min(100% - 48px, 1320px);
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-inline: auto;
+}
+
+.footer-bottom-inner p {
+  margin: 0;
+  color: #AFC0D5;
+  font-size: 12px;
+}
+
+.footer-bottom-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-bottom-message svg {
+  color: #E77B83;
+  font-size: 12px;
+}
+
+/* Back to home link */
+
+.footer-back-top {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: #102B46;
+  background: #D8A642;
+  border-radius: 10px;
+  font-size: 15px;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.footer-back-top:hover {
+  color: #FFFFFF;
+  background: #4169E1;
+  transform: translateY(-3px);
+}
+
+/* =====================================================
+   TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 1050px) {
+  .footer-top {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 45px;
+    padding-top: 60px;
+    padding-bottom: 50px;
+  }
+
+  .footer-brand {
+    max-width: 440px;
+  }
+
+  .footer-contact {
+    grid-column: 1 / -1;
+    max-width: 620px;
+  }
+
+  .footer-contact-item a,
+  .footer-contact-item p {
+    font-size: 13px;
+  }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 600px) {
+  .footer-container,
+  .footer-bottom-inner {
+    width: calc(100% - 36px);
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 42px;
+    padding-top: 45px;
+    padding-bottom: 40px;
+  }
+
+  .footer-brand {
+    max-width: 100%;
+  }
+
+  .footer-logo-img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .footer-brand-title {
+    font-size: 22px;
+  }
+
+  .footer-heading {
+    font-size: 18px;
+  }
+
+  .footer-heading-line {
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 12px;
+  }
+
+  .footer-links a {
+    align-items: flex-start;
+    font-size: 12px;
+  }
+
+  .footer-contact {
+    grid-column: auto;
+  }
+
+  .footer-contact-item {
+    gap: 12px;
+  }
+
+  .footer-contact-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .footer-bottom-inner {
+    min-height: auto;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .footer-bottom-inner > p:first-child {
+    width: calc(100% - 54px);
+    line-height: 1.8;
+  }
+
+  .footer-bottom-message {
+    order: 3;
+    width: 100%;
+    font-size: 11px !important;
+  }
+
+  .footer-back-top {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* =====================================================
+   SMALL SCREEN ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-logo-link,
+  .footer-social-icons a,
+  .footer-links a,
+  .footer-link-arrow,
+  .footer-connect-button,
+  .footer-connect-button svg,
+  .footer-back-top {
+    transition: none;
+  }
+}
+
+.dlcf-footer a:focus-visible {
+  outline: 3px solid #F5D98F;
+  outline-offset: 4px;
+}
