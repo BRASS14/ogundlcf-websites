@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/ogundlcf-websites/static/css/main.cc60ddf8.css",
-    "main.js": "/ogundlcf-websites/static/js/main.49fdeb6f.js",
+    "main.css": "/ogundlcf-websites/static/css/main.2ccedc1e.css",
+    "main.js": "/ogundlcf-websites/static/js/main.f237ae3f.js",
     "static/css/562.dfce39d6.chunk.css": "/ogundlcf-websites/static/css/562.dfce39d6.chunk.css",
     "static/js/562.24477aa1.chunk.js": "/ogundlcf-websites/static/js/562.24477aa1.chunk.js",
     "static/css/611.2724e834.chunk.css": "/ogundlcf-websites/static/css/611.2724e834.chunk.css",
@@ -39,8 +39,8 @@
     "static/media/retreat.jpg": "/ogundlcf-websites/static/media/retreat.69de03470878e43a090b.jpg",
     "static/media/worship.jpg": "/ogundlcf-websites/static/media/worship.e63040a25ccd30b0a767.jpg",
     "index.html": "/ogundlcf-websites/index.html",
-    "main.cc60ddf8.css.map": "/ogundlcf-websites/static/css/main.cc60ddf8.css.map",
-    "main.49fdeb6f.js.map": "/ogundlcf-websites/static/js/main.49fdeb6f.js.map",
+    "main.2ccedc1e.css.map": "/ogundlcf-websites/static/css/main.2ccedc1e.css.map",
+    "main.f237ae3f.js.map": "/ogundlcf-websites/static/js/main.f237ae3f.js.map",
     "562.dfce39d6.chunk.css.map": "/ogundlcf-websites/static/css/562.dfce39d6.chunk.css.map",
     "562.24477aa1.chunk.js.map": "/ogundlcf-websites/static/js/562.24477aa1.chunk.js.map",
     "611.2724e834.chunk.css.map": "/ogundlcf-websites/static/css/611.2724e834.chunk.css.map",
@@ -66,7 +66,7 @@
     "453.385553fd.chunk.js.map": "/ogundlcf-websites/static/js/453.385553fd.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.cc60ddf8.css",
-    "static/js/main.49fdeb6f.js"
+    "static/css/main.2ccedc1e.css",
+    "static/js/main.f237ae3f.js"
   ]
 }
