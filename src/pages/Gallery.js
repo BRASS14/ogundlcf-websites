@@ -1,141 +1,186 @@
-
-import React from "react";
-import {
-  FaUsers,
-  FaHeart,
-  FaArrowRight,
-  FaAward,
-} from "react-icons/fa";
+import React, { useEffect, useMemo, useState } from "react";
+import api from "../services/api";
 import "./Gallery.css";
 
-import Img1 from "../assets/ogundare-elizabeth.jpg";
-import Img2 from "../assets/adisa-elizabeth.jpg";
-import Img3 from "../assets/rejoice.jpg";
-import Img4 from "../assets/tobi.jpg";
-import Img5 from "../assets/patience.jpg";
-
-const exCorpMembers = [
-  {
-    src: Img1,
-    name: "Ogundare Elizabeth",
-    role: "Sister Welfare Coordinator",
-  },
-  {
-    src: Img2,
-    name: "Adisa Elizabeth",
-    role: "Follow-Up Leader",
-  },
-  {
-    src: Img3,
-    name: "Innocent Rejoice",
-    role: "Media and Medical Team Member",
-  },
-  {
-    src: Img4,
-    name: "Solomon Tobi",
-    role: "Assistant CFF Representative",
-  },
-  {
-    src: Img5,
-    name: "Yisa Patience",
-    role: "Choir and Medical Team Member",
-  },
+const CATEGORIES = [
+  "Sunday Worship Service",
+  "Special Programs",
+  "Sendforth",
+  "Ordination",
 ];
 
-const Gallery = () => {
+export default function Gallery() {
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [pictures, setPictures] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [activeImage, setActiveImage] = useState(null);
+
+  useEffect(() => {
+    if (!selectedCategory) return;
+
+    let cancelled = false;
+    const loadPictures = async () => {
+      setLoading(true);
+      setError("");
+      setPictures([]);
+      try {
+        const response = await api.get("/api/gallery", {
+          params: { category: selectedCategory },
+        });
+        if (!cancelled) {
+          setPictures(response.data?.pictures || []);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(
+            err.response?.data?.message ||
+              "Unable to load pictures. Please try again."
+          );
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    loadPictures();
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCategory]);
+
+  const groupedPictures = useMemo(() => {
+    return pictures.reduce((groups, picture) => {
+      const key = picture.event_date || "Other dates";
+      groups[key] = groups[key] || [];
+      groups[key].push(picture);
+      return groups;
+    }, {});
+  }, [pictures]);
+
+  const formatDate = (value) => {
+    if (!value || value === "Other dates") return value;
+    const date = new Date(`${value}T00:00:00`);
+    return Number.isNaN(date.getTime())
+      ? value
+      : date.toLocaleDateString(undefined, {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+  };
+
   return (
-    <main className="dlcf-gallery-page">
-      <section className="gallery-hero">
-        <div className="container gallery-hero-content">
-          <span className="gallery-eyebrow">
-            <FaHeart aria-hidden="true" /> SERVICE • FAITH • FELLOWSHIP
-          </span>
+    <main className="dlcf-gallery">
+      <header className="gallery-heading">
+        <p className="gallery-eyebrow">DLCF OGUN CENTRAL</p>
+        <h1>Our Gallery</h1>
+        <p>Explore moments from our worship services and special events.</p>
+      </header>
 
-          <h1>Celebrating Our Ex-Corpers</h1>
-
-          <p>
-            Honouring the people whose faithful service, leadership, and
-            commitment have helped strengthen our fellowship. Their impact
-            remains part of our story.
-          </p>
-
-          <a href="#ex-corpers" className="gallery-hero-btn">
-            Meet Our Ex-Corpers <FaArrowRight aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      <section className="container gallery-section" id="ex-corpers">
-        <div className="gallery-section-heading">
-          <span className="gallery-section-label">OUR PEOPLE, OUR STORY</span>
-          <h2>Meet Our Ex-Corpers</h2>
-          <p>
-            We appreciate every member who has contributed their time,
-            gifts, and talents to the work of the fellowship.
-          </p>
-          <div className="gallery-heading-line" />
-        </div>
-
-        <div className="gallery-grid">
-          {exCorpMembers.map((member) => (
-            <article className="gallery-card" key={member.name}>
-              <div className="gallery-image-wrap">
-                <img
-                  src={member.src}
-                  alt={`Portrait of ${member.name}`}
-                  className="gallery-img"
-                  loading="lazy"
-                />
-
-                <span className="gallery-member-icon" aria-hidden="true">
-                  <FaAward />
-                </span>
-              </div>
-
-              <div className="gallery-caption">
-                <span className="gallery-member-label">EX-CORPER</span>
-                <h3>{member.name}</h3>
-                <div className="gallery-role-divider" />
-                <p>{member.role}</p>
-              </div>
-            </article>
+      {!selectedCategory ? (
+        <section className="gallery-categories" aria-label="Gallery categories">
+          {CATEGORIES.map((category) => (
+            <button
+              className="gallery-category-card"
+              key={category}
+              type="button"
+              onClick={() => setSelectedCategory(category)}
+            >
+              <span className="gallery-category-icon" aria-hidden="true">
+                {category === "Sunday Worship Service"
+                  ? "✦"
+                  : category === "Special Programs"
+                  ? "◇"
+                  : category === "Sendforth"
+                  ? "➜"
+                  : "✧"}
+              </span>
+              <span className="gallery-category-name">{category}</span>
+              <span className="gallery-category-action">View pictures →</span>
+            </button>
           ))}
-        </div>
-
-        <div className="gallery-appreciation">
-          <div className="gallery-appreciation-icon">
-            <FaUsers aria-hidden="true" />
+        </section>
+      ) : (
+        <section className="gallery-category-view">
+          <div className="gallery-category-toolbar">
+            <button
+              type="button"
+              className="gallery-back-button"
+              onClick={() => {
+                setSelectedCategory(null);
+                setPictures([]);
+                setError("");
+              }}
+            >
+              ← All categories
+            </button>
+            <h2>{selectedCategory}</h2>
+            <p>{pictures.length} picture{pictures.length === 1 ? "" : "s"}</p>
           </div>
 
-          <div>
-            <h2>A Legacy of Faithful Service</h2>
-            <p>
-              We thank God for every life touched, every responsibility
-              fulfilled, and every contribution made. May the lessons and
-              memories of service continue to inspire others.
+          {loading && <p className="gallery-message">Loading pictures...</p>}
+          {error && <p className="gallery-error" role="alert">{error}</p>}
+          {!loading && !error && pictures.length === 0 && (
+            <p className="gallery-message">
+              There are no published pictures in this category yet.
             </p>
+          )}
+
+          {!loading &&
+            Object.entries(groupedPictures).map(([date, items]) => (
+              <section className="gallery-date-group" key={date}>
+                <h3>{formatDate(date)}</h3>
+                <div className="gallery-photo-grid">
+                  {items.map((picture) => (
+                    <button
+                      type="button"
+                      className="gallery-photo-card"
+                      key={picture.id}
+                      onClick={() => setActiveImage(picture)}
+                      aria-label={`View ${picture.title || "gallery picture"}`}
+                    >
+                      <img
+                        src={picture.image_url}
+                        alt={picture.title || selectedCategory}
+                        loading="lazy"
+                      />
+                      {picture.title && <span>{picture.title}</span>}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ))}
+        </section>
+      )}
+
+      {activeImage && (
+        <div
+          className="gallery-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Picture preview"
+          onClick={() => setActiveImage(null)}
+        >
+          <button
+            className="gallery-lightbox-close"
+            type="button"
+            onClick={() => setActiveImage(null)}
+            aria-label="Close picture"
+          >
+            ×
+          </button>
+          <div className="gallery-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={activeImage.image_url}
+              alt={activeImage.title || selectedCategory || "Gallery picture"}
+            />
+            {activeImage.title && <h3>{activeImage.title}</h3>}
+            {activeImage.description && <p>{activeImage.description}</p>}
+            {activeImage.event_date && <small>{formatDate(activeImage.event_date)}</small>}
           </div>
         </div>
-      </section>
-
-      <section className="gallery-cta">
-        <div className="container gallery-cta-content">
-          <div>
-            <span>DEEPER LIFE CORPERS FELLOWSHIP</span>
-            <h2>One Fellowship, One Purpose</h2>
-            <p>
-              Continue to grow in faith, serve with love, and make a
-              meaningful difference wherever God places you.
-            </p>
-          </div>
-
-          <a href="/contact" className="gallery-cta-btn">
-            Get in Touch <FaArrowRight aria-hidden="true" />
-          </a>
-        </div>
-      </section>
+      )}
     </main>
   );
-};
-
-export default Gallery;
+}

@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    Deeper Life Corpers Fellowship Websites Ogun State Central - Redirecting...
+  </title>
+
+  <script>
+    const locationPath = window.location.pathname;
+    const basePath = "/ogundlcf-websites/";
+
+    const route = locationPath.startsWith(basePath)
+      ? locationPath.slice(basePath.length)
+      : "";
+
+    const redirect = basePath + "?/" + route +
+      window.location.search.replace(/&/g, "~and~") +
+      window.location.hash;
+
+    window.location.replace(redirect);
+  </script>
+</head>
+
+<body>
+  <p>
+    Redirecting to Deeper Life Corpers Fellowship Websites Ogun State Central...
+  </p>
+</body>
+</html>

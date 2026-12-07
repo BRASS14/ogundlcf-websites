@@ -1,0 +1,368 @@
+
+/* =========================================
+   MANAGE TESTIMONIES
+========================================= */
+
+.manage-testimonies {
+  padding: 26px;
+  color: #253a36;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.manage-testimonies h1,
+.manage-testimonies h2 {
+  color: #075b50;
+  margin-top: 0;
+}
+
+.manage-testimonies h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.manage-testimonies h2 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.manage-testimonies > p {
+  line-height: 1.6;
+}
+
+/* =========================================
+   TESTIMONY FORM
+========================================= */
+
+.testimony-form {
+  background: #fff;
+  box-shadow: 0 3px 16px #0001;
+  border: 1px solid #e6eeeb;
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  max-width: 850px;
+  width: 100%;
+  margin: 22px 0 36px;
+  box-sizing: border-box;
+}
+
+.testimony-form label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+  color: #253a36;
+  font-size: 14px;
+}
+
+.testimony-form input:not([type="checkbox"]),
+.testimony-form textarea {
+  border: 1px solid #cbdad5;
+  border-radius: 7px;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  color: #253a36;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.testimony-form textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.testimony-form input:focus,
+.testimony-form textarea:focus {
+  outline: none;
+  border-color: #087b6b;
+  box-shadow: 0 0 0 3px #087b6b1a;
+}
+
+.testimony-form input[type="file"] {
+  cursor: pointer;
+  padding: 9px;
+  background: #f8fbfa;
+}
+
+.testimony-form input[type="file"]::file-selector-button {
+  background: #e5f2ef;
+  color: #075b50;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  margin-right: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* =========================================
+   PUBLISH CHECKBOX
+========================================= */
+
+.testimony-check {
+  display: flex !important;
+  align-items: center;
+  gap: 10px !important;
+  cursor: pointer;
+}
+
+.testimony-check input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #087b6b;
+  cursor: pointer;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.testimony-buttons {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.testimony-buttons button {
+  background: #087b6b;
+  color: #fff;
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.testimony-buttons button:hover:not(:disabled) {
+  background: #065e52;
+  transform: translateY(-1px);
+}
+
+.testimony-buttons button:focus-visible {
+  outline: 3px solid #087b6b55;
+  outline-offset: 3px;
+}
+
+.testimony-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.testimony-buttons .danger {
+  background: #b83232;
+}
+
+.testimony-buttons .danger:hover:not(:disabled) {
+  background: #962727;
+}
+
+.testimony-buttons .secondary {
+  background: #697572;
+}
+
+.testimony-buttons .secondary:hover:not(:disabled) {
+  background: #515d59;
+}
+
+/* =========================================
+   IMAGE PREVIEW
+========================================= */
+
+.testimony-preview {
+  display: block;
+  max-width: 160px;
+  max-height: 160px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e1eae6;
+  padding: 3px;
+  background: #fff;
+}
+
+/* =========================================
+   TESTIMONY ADMIN GRID
+========================================= */
+
+.testimony-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(245px, 1fr)
+  );
+  gap: 18px;
+  align-items: start;
+}
+
+.testimony-admin-card {
+  background: #fff;
+  padding: 18px;
+  border: 1px solid #e6eeeb;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px #0001;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.testimony-admin-card:hover {
+  box-shadow: 0 6px 20px #00000012;
+  transform: translateY(-2px);
+}
+
+.testimony-admin-card img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  background: #f0f5f3;
+}
+
+.testimony-admin-card h3 {
+  color: #075b50;
+  font-size: 17px;
+  margin: 8px 0 12px;
+}
+
+.testimony-admin-card > p {
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: #53645f;
+}
+
+.testimony-admin-card strong {
+  color: #253a36;
+}
+
+/* =========================================
+   PUBLISHED / DRAFT STATUS
+========================================= */
+
+.testimony-status {
+  display: inline-block;
+  font-weight: 700;
+  color: #087b6b !important;
+  background: #e7f6ed;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px !important;
+}
+
+/* =========================================
+   SUCCESS AND ERROR MESSAGES
+========================================= */
+
+.testimony-success,
+.testimony-error {
+  padding: 12px 15px;
+  border-radius: 7px;
+  margin: 15px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.testimony-success {
+  background: #e7f6ed;
+  color: #176b37;
+  border: 1px solid #c9e9d3;
+}
+
+.testimony-error {
+  background: #fdeaea;
+  color: #a52323;
+  border: 1px solid #f5cccc;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+  .manage-testimonies {
+    padding: 20px;
+  }
+
+  .testimony-admin-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(220px, 1fr)
+    );
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+  .manage-testimonies {
+    padding: 15px;
+  }
+
+  .manage-testimonies h1 {
+    font-size: 23px;
+  }
+
+  .manage-testimonies h2 {
+    font-size: 19px;
+  }
+
+  .testimony-form {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .testimony-admin-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .testimony-admin-card {
+    padding: 15px;
+  }
+
+  .testimony-buttons {
+    gap: 8px;
+  }
+
+  .testimony-buttons button {
+    padding: 10px 13px;
+  }
+
+  .testimony-preview {
+    max-width: 130px;
+    max-height: 130px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .testimony-admin-card,
+  .testimony-buttons button,
+  .testimony-form input,
+  .testimony-form textarea {
+    transition: none;
+  }
+
+  .testimony-admin-card:hover,
+  .testimony-buttons button:hover {
+    transform: none;
+  }
+}

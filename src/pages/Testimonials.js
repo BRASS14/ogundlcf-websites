@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   FaQuoteLeft,
   FaStar,
@@ -8,33 +8,42 @@ import {
   FaUsers,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import api from "../services/api";
 import "./Testimonials.css";
 
-const testimonials = [
-  {
-    name: "Grace A.",
-    role: "Student, University of Lagos",
-    story:
-      "Joining DLCF has transformed my spiritual life. I found a family that prays together, studies God's Word, and supports one another in faith.",
-    accent: "gold",
-  },
-  {
-    name: "Michael O.",
-    role: "Corper, Ogun State",
-    story:
-      "Through Bible study, prayer, and fellowship, I have grown closer to God and gained a stronger sense of purpose in my Christian journey.",
-    accent: "teal",
-  },
-  {
-    name: "Sarah K.",
-    role: "Graduate, FUTA",
-    story:
-      "The sermons and teachings have encouraged me through difficult seasons and helped me remain steadfast in my walk with God.",
-    accent: "blue",
-  },
-];
-
 const Testimonials = () => {
+  const [testimonials, setTestimonials] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    api
+      .get("/api/testimonies")
+      .then(({ data }) => {
+        if (active) {
+          setTestimonials(data.testimonies || []);
+        }
+      })
+      .catch((err) => {
+        console.error("Unable to load testimonies:", err);
+
+        if (active) {
+          setError("Unable to load testimonies. Please try again later.");
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <main className="testimonials-page">
       {/* Hero Section */}
@@ -79,45 +88,86 @@ const Testimonials = () => {
             </p>
           </div>
 
-          <div className="testimonial-grid">
-            {testimonials.map((testimonial) => (
-              <article
-                className={`testimonial-card testimonial-${testimonial.accent}`}
-                key={testimonial.name}
-              >
-                <div className="testimonial-card-top">
-                  <div className="testimonial-quote-icon">
-                    <FaQuoteLeft />
-                  </div>
+          {loading ? (
+            <p className="testimonials-status">
+              Loading testimonies...
+            </p>
+          ) : error ? (
+            <p className="testimonials-status" role="alert">
+              {error}
+            </p>
+          ) : testimonials.length === 0 ? (
+            <p className="testimonials-status">
+              No testimonies have been published yet.
+            </p>
+          ) : (
+            <div className="testimonial-grid">
+              {testimonials.map((testimonial, index) => {
+                const accents = ["gold", "teal", "blue"];
+                const accent = accents[index % accents.length];
 
-                  <div className="testimonial-stars" aria-label="Testimonial">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <FaStar key={star} />
-                    ))}
-                  </div>
-                </div>
+                return (
+                  <article
+                    className={`testimonial-card testimonial-${accent}`}
+                    key={testimonial.id}
+                  >
+                    <div className="testimonial-card-top">
+                      <div className="testimonial-quote-icon">
+                        <FaQuoteLeft />
+                      </div>
 
-                <p className="testimonial-story">
-                  “{testimonial.story}”
-                </p>
+                      <div
+                        className="testimonial-stars"
+                        aria-label="Testimony"
+                      >
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <FaStar key={star} />
+                        ))}
+                      </div>
+                    </div>
 
-                <div className="testimonial-divider" />
+                    {testimonial.picture_url && (
+                      <img
+                        src={testimonial.picture_url}
+                        alt={testimonial.full_name || "Testimony"}
+                        className="testimonial-picture"
+                        onError={(event) => {
+                          event.currentTarget.style.display = "none";
+                        }}
+                      />
+                    )}
 
-                <div className="testimonial-author">
-                  <div className="testimonial-avatar" aria-hidden="true">
-                    {testimonial.name.charAt(0)}
-                  </div>
+                    <p className="testimonial-story">
+                      “{testimonial.description}”
+                    </p>
 
-                  <div>
-                    <h3 className="testimonial-name">
-                      {testimonial.name}
-                    </h3>
-                    <p className="testimonial-role">{testimonial.role}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                    <div className="testimonial-divider" />
+
+                    <div className="testimonial-author">
+                      <div
+                        className="testimonial-avatar"
+                        aria-hidden="true"
+                      >
+                        {(testimonial.full_name || "D")
+                          .charAt(0)
+                          .toUpperCase()}
+                      </div>
+
+                      <div>
+                        <h3 className="testimonial-name">
+                          {testimonial.full_name}
+                        </h3>
+
+                        <p className="testimonial-role">
+                          {testimonial.event_place}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
@@ -131,7 +181,9 @@ const Testimonials = () => {
 
             <div className="testimonials-message-content">
               <span>Growing Together in Christ</span>
+
               <h2>There Is a Place for You in Our Fellowship</h2>
+
               <p>
                 Whether you are a serving corps member, a graduate, or someone
                 seeking spiritual growth, we welcome you to fellowship with us

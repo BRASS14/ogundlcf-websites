@@ -1,0 +1,142 @@
+
+/* ========================================
+   COORDINATOR HISTORY SECTION
+======================================== */
+
+.coordinator-history {
+  padding: 64px 5%;
+  background: #f7faf9;
+}
+
+/* Section Header */
+.coordinator-history__header {
+  text-align: center;
+  margin: 0 auto 36px;
+}
+
+.coordinator-history__eyebrow {
+  color: #087b6b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.coordinator-history__header h2 {
+  color: #075b50;
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 10px 0;
+}
+
+.coordinator-history__header p {
+  color: #687572;
+  margin: 0;
+}
+
+/* History Grid */
+.coordinator-history__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Coordinator Columns */
+.coordinator-history__column {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.coordinator-history__column > h3 {
+  text-align: center;
+  color: #075b50;
+  margin: 0 0 18px;
+  font-size: 19px;
+}
+
+/* Individual Coordinator Card */
+.coordinator-history__card {
+  text-align: center;
+  padding: 20px 8px;
+  border-bottom: 1px solid #e8eeee;
+}
+
+.coordinator-history__card:last-child {
+  border-bottom: 0;
+}
+
+.coordinator-history__card h4 {
+  color: #087b6b;
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.coordinator-history__card h5 {
+  margin: 0 0 6px;
+  color: #263238;
+  font-size: 16px;
+}
+
+/* Coordinator Photos */
+.coordinator-history__photo,
+.coordinator-history__photo-placeholder {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coordinator-history__photo-placeholder {
+  background: #e5efec;
+  color: #075b50;
+  font-size: 12px;
+}
+
+/* Coordinator Position */
+.coordinator-history__position {
+  margin: 0;
+  color: #77817e;
+  font-size: 13px;
+}
+
+/* Empty State */
+.coordinator-history__empty {
+  color: #8a9491;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Loading and Error Messages */
+.coordinator-history__message {
+  text-align: center;
+  padding: 28px;
+  color: #075b50;
+}
+
+.coordinator-history__message--error {
+  color: #a52323;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 650px) {
+  .coordinator-history {
+    padding: 44px 4%;
+  }
+
+  .coordinator-history__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coordinator-history__column {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,109 @@
+
+/* ========================================
+   CURRENT COORDINATORS SECTION
+======================================== */
+
+.current-coordinators {
+  padding: 60px 5%;
+  background: #fff;
+}
+
+/* Section Header */
+.current-coordinators__header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.current-coordinators__header span {
+  color: #087b6b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.current-coordinators__header h2 {
+  color: #075b50;
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 10px 0;
+}
+
+.current-coordinators__header h3 {
+  color: #77817e;
+  font-size: 19px;
+  margin: 0;
+}
+
+/* Coordinators Grid */
+.current-coordinators__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Coordinator Card */
+.current-coordinators__card {
+  text-align: center;
+  background: #f7faf9;
+  border-radius: 14px;
+  padding: 28px 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.current-coordinators__card h4 {
+  color: #075b50;
+  margin: 0 0 7px;
+  font-size: 18px;
+}
+
+.current-coordinators__card p {
+  color: #687572;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Coordinator Profile Images */
+.current-coordinators__card img,
+.current-coordinators__placeholder {
+  width: 145px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+}
+
+/* Image Placeholder */
+.current-coordinators__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5efec;
+  color: #075b50;
+  font-size: 13px;
+}
+
+/* Loading and Error Messages */
+.current-coordinators__message {
+  text-align: center;
+  padding: 25px;
+  color: #075b50;
+}
+
+.current-coordinators__message--error {
+  color: #a52323;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+  .current-coordinators {
+    padding: 44px 4%;
+  }
+
+  .current-coordinators__grid {
+    grid-template-columns: 1fr;
+  }
+}

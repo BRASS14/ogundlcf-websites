@@ -1,0 +1,485 @@
+
+/* =========================================
+   DLCF MANAGE ADMINISTRATORS
+========================================= */
+
+.dlcf-manage-admins {
+    width: 100%;
+    padding: 28px;
+    color: #26384b;
+    animation: dlcfAdminFadeIn .45s ease;
+}
+
+@keyframes dlcfAdminFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.dlcf-manage-admins-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 17px;
+    background: linear-gradient(120deg, #102b46, #174568);
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(16, 43, 70, .13);
+}
+
+.dlcf-manage-admins-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #79d7c2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.dlcf-manage-admins-header h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.dlcf-manage-admins-header p {
+    max-width: 620px;
+    margin: 0;
+    color: #d2e0eb;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.dlcf-manage-admins-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .1);
+    color: #a2e7d8;
+    font-size: 39px;
+}
+
+/* =========================================
+   REGISTRATION NOTICE
+========================================= */
+
+.dlcf-manage-admins-notice {
+    position: relative;
+    padding: 18px 22px 18px 25px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border: 1px solid #cdece4;
+    border-radius: 12px;
+    background: #f0faf7;
+}
+
+.dlcf-manage-admins-notice::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: #148a78;
+    content: "";
+}
+
+.dlcf-manage-admins-notice strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #116c5d;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.dlcf-manage-admins-notice p {
+    margin: 0;
+    color: #58756e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   MAIN CONTENT LAYOUT
+========================================= */
+
+.dlcf-manage-admins-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+    align-items: start;
+    gap: 25px;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.dlcf-manage-admins-form-card {
+    padding: 28px;
+    border: 1px solid #e7edf2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 7px 25px rgba(16, 43, 70, .045);
+}
+
+.dlcf-manage-admins-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.dlcf-manage-admins-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #e8f6f2;
+    color: #148a78;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.dlcf-manage-admins-section-heading h3 {
+    margin: 0 0 5px;
+    color: #102b46;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.dlcf-manage-admins-section-heading p {
+    margin: 0;
+    color: #8290a0;
+    font-size: 12px;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.dlcf-admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 19px;
+}
+
+.dlcf-admin-form-group label {
+    color: #30445a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dlcf-admin-form-group input {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 14px;
+    border: 1px solid #dce5ec;
+    border-radius: 9px;
+    outline: none;
+    background: #fbfcfd;
+    color: #26384b;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.dlcf-admin-form-group input::placeholder {
+    color: #a4afbb;
+}
+
+.dlcf-admin-form-group input:focus {
+    border-color: #148a78;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(20, 138, 120, .10);
+}
+
+.dlcf-admin-form-group input:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+.dlcf-admin-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dlcf-admin-form-note {
+    padding: 11px 13px;
+    margin: 0 0 20px;
+    border-radius: 8px;
+    background: #f3f6f9;
+    color: #697b8e;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.dlcf-admin-submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #148a78, #087465);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(20, 138, 120, .17);
+    transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.dlcf-admin-submit-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(20, 138, 120, .25);
+}
+
+.dlcf-admin-submit-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.dlcf-admin-submit-button:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+/* =========================================
+   FEEDBACK MESSAGES
+========================================= */
+
+.dlcf-admin-feedback {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dlcf-admin-feedback.success {
+    border: 1px solid #bce8d3;
+    background: #edfaf3;
+    color: #16744c;
+}
+
+.dlcf-admin-feedback.error {
+    border: 1px solid #f2c9c9;
+    background: #fff2f2;
+    color: #b42318;
+}
+
+/* =========================================
+   CREATED ADMIN DETAILS
+========================================= */
+
+.dlcf-created-admin {
+    padding: 18px;
+    margin-bottom: 22px;
+    border: 1px solid #cdece4;
+    border-radius: 11px;
+    background: #f4fbf8;
+}
+
+.dlcf-created-admin h4 {
+    margin: 0 0 15px;
+    color: #116c5d;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.dlcf-created-admin p {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+    margin: 0;
+    border-bottom: 1px solid #e1eee9;
+    font-size: 12px;
+}
+
+.dlcf-created-admin p:last-child {
+    border-bottom: none;
+}
+
+.dlcf-created-admin p span {
+    color: #758b83;
+}
+
+.dlcf-created-admin p strong {
+    color: #24483e;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   INFORMATION PANEL
+========================================= */
+
+.dlcf-manage-admins-info-card {
+    padding: 26px;
+    border: 1px solid #e6edf2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 7px 25px rgba(16, 43, 70, .045);
+}
+
+.dlcf-admin-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #e9f1fa;
+    color: #245a83;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.dlcf-manage-admins-info-card h3 {
+    margin: 0 0 18px;
+    color: #102b46;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.dlcf-manage-admins-info-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.dlcf-manage-admins-info-card li {
+    position: relative;
+    padding-left: 22px;
+    color: #647589;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.dlcf-manage-admins-info-card li::before {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    color: #148a78;
+    font-size: 15px;
+    font-weight: 900;
+    content: "✓";
+}
+
+/* =========================================
+   MANAGEMENT STATUS
+========================================= */
+
+.dlcf-admin-management-status {
+    padding: 16px;
+    margin-top: 25px;
+    border: 1px solid #e3ebf2;
+    border-radius: 10px;
+    background: #f7f9fb;
+}
+
+.dlcf-admin-management-status strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #244968;
+    font-size: 13px;
+}
+
+.dlcf-admin-management-status p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .dlcf-manage-admins-content {
+        grid-template-columns: 1fr;
+    }
+
+    .dlcf-manage-admins-info-card {
+        max-width: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .dlcf-manage-admins {
+        padding: 16px;
+    }
+
+    .dlcf-manage-admins-header {
+        padding: 23px;
+    }
+
+    .dlcf-manage-admins-header h2 {
+        font-size: 23px;
+    }
+
+    .dlcf-manage-admins-header-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 29px;
+    }
+
+    .dlcf-manage-admins-form-card,
+    .dlcf-manage-admins-info-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 520px) {
+    .dlcf-manage-admins-header {
+        align-items: flex-start;
+    }
+
+    .dlcf-manage-admins-header-icon {
+        display: none;
+    }
+
+    .dlcf-admin-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .dlcf-created-admin p {
+        flex-direction: column;
+        gap: 4px;
+    }
+}

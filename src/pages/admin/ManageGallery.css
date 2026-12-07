@@ -1,0 +1,415 @@
+
+/* =========================================
+   DLCF ADMIN - MANAGE GALLERY
+========================================= */
+
+.manage-gallery {
+    width: min(1200px, 94%);
+    margin: 0 auto;
+    padding: 42px 0 75px;
+    color: #273449;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.manage-gallery-header {
+    margin-bottom: 32px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e5ebf2;
+}
+
+.manage-gallery-header h1 {
+    margin: 0 0 9px;
+    color: #102b46;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    font-weight: 800;
+}
+
+.manage-gallery-header p {
+    margin: 0;
+    color: #68768a;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* =========================================
+   UPLOAD FORM
+========================================= */
+
+.manage-gallery-form {
+    max-width: 760px;
+    padding: clamp(20px, 4vw, 34px);
+    border: 1px solid #dce5f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 35px rgba(16, 43, 70, 0.065);
+}
+
+.manage-gallery-form h2,
+.manage-gallery-list h2 {
+    margin: 0;
+    color: #102b46;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.manage-gallery-form h2 {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.manage-gallery-form > label {
+    display: block;
+    margin: 21px 0;
+    color: #34445a;
+    font-size: 0.91rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.manage-gallery-form input:not([type="checkbox"]),
+.manage-gallery-form select,
+.manage-gallery-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 47px;
+    margin-top: 8px;
+    padding: 11px 14px;
+    border: 1px solid #d4deea;
+    border-radius: 9px;
+    outline: none;
+    background: #f9fbfd;
+    color: #273449;
+    font-family: inherit;
+    font-size: 0.94rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+.manage-gallery-form input:not([type="checkbox"]):focus,
+.manage-gallery-form select:focus,
+.manage-gallery-form textarea:focus {
+    border-color: #98722c;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(152, 114, 44, 0.12);
+}
+
+.manage-gallery-form textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.manage-gallery-form input[type="file"] {
+    min-height: auto;
+    padding: 12px;
+    border: 1px dashed #bdcbd9;
+    background: #f7f9fc;
+    cursor: pointer;
+}
+
+.manage-gallery-form input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+    background: #102b46;
+    color: #ffffff;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+/* Checkbox */
+
+.manage-gallery-checkbox {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    color: #34445a;
+    font-weight: 650;
+}
+
+.manage-gallery-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #98722c;
+    cursor: pointer;
+}
+
+/* =========================================
+   FORM ACTION BUTTONS
+========================================= */
+
+.manage-gallery-actions,
+.manage-gallery-card-actions,
+.manage-gallery-list-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.manage-gallery-actions {
+    margin-top: 25px;
+}
+
+.manage-gallery-actions button,
+.manage-gallery-card-actions button,
+.manage-gallery-list-heading button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #102b46, #183e61);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.manage-gallery-actions button:hover:not(:disabled),
+.manage-gallery-card-actions button:hover:not(:disabled),
+.manage-gallery-list-heading button:hover:not(:disabled) {
+    background: #98722c;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 13px rgba(16, 43, 70, 0.12);
+}
+
+.manage-gallery-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.manage-gallery-actions .secondary,
+.manage-gallery-list-heading .secondary {
+    background: #edf2f7;
+    color: #102b46;
+}
+
+.manage-gallery-actions .secondary:hover,
+.manage-gallery-list-heading .secondary:hover {
+    background: #dce6f0;
+    color: #102b46;
+    box-shadow: none;
+}
+
+/* =========================================
+   SUCCESS AND ERROR MESSAGES
+========================================= */
+
+.manage-gallery-success,
+.manage-gallery-error {
+    margin: 17px 0;
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.manage-gallery-success {
+    border: 1px solid #b9e3c8;
+    background: #effaf3;
+    color: #176b3a;
+}
+
+.manage-gallery-error {
+    border: 1px solid #f2c5c2;
+    background: #fff3f2;
+    color: #b42318;
+}
+
+/* =========================================
+   CURRENT IMAGE PREVIEW
+========================================= */
+
+.manage-gallery-current-image {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 18px 0;
+    padding: 15px;
+    border: 1px solid #e5ebf2;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.manage-gallery-current-image img {
+    width: 180px;
+    max-width: 100%;
+    max-height: 145px;
+    object-fit: cover;
+    border: 1px solid #dce5f0;
+    border-radius: 9px;
+}
+
+.manage-gallery-current-image span {
+    color: #68768a;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   GALLERY LIST
+========================================= */
+
+.manage-gallery-list {
+    margin-top: 48px;
+}
+
+.manage-gallery-list-heading {
+    justify-content: space-between;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5ebf2;
+}
+
+.manage-gallery-list-heading h2 {
+    font-size: 1.35rem;
+}
+
+/* =========================================
+   GALLERY GRID AND CARDS
+========================================= */
+
+.manage-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 21px;
+}
+
+.manage-gallery-card {
+    overflow: hidden;
+    border: 1px solid #dce5f0;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(16, 43, 70, 0.05);
+    transition: transform 0.22s ease,
+                box-shadow 0.22s ease;
+}
+
+.manage-gallery-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(16, 43, 70, 0.11);
+}
+
+.manage-gallery-card > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #edf1f5;
+}
+
+.manage-gallery-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+}
+
+.manage-gallery-card-body h3 {
+    margin: 0;
+    color: #102b46;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.manage-gallery-card-body span,
+.manage-gallery-card-body small {
+    color: #68768a;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.manage-gallery-card-actions {
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #edf1f5;
+}
+
+.manage-gallery-card-actions button {
+    padding: 8px 13px;
+    font-size: 0.82rem;
+}
+
+.manage-gallery-card-actions .danger {
+    background: #fff0ef;
+    color: #b42318;
+    border: 1px solid #f3cfcc;
+}
+
+.manage-gallery-card-actions .danger:hover:not(:disabled) {
+    background: #b42318;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .manage-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .manage-gallery {
+        width: 94%;
+        padding: 28px 0 55px;
+    }
+
+    .manage-gallery-form {
+        padding: 19px;
+        border-radius: 12px;
+    }
+
+    .manage-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .manage-gallery-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .manage-gallery-list-heading button {
+        width: 100%;
+    }
+
+    .manage-gallery-actions {
+        flex-direction: column;
+    }
+
+    .manage-gallery-actions button {
+        width: 100%;
+    }
+
+    .manage-gallery-card-actions {
+        gap: 8px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .manage-gallery *,
+    .manage-gallery *::before,
+    .manage-gallery *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -11,7 +11,9 @@
   background: #091B2E;
 }
 
-/* Four-colour decorative strip */
+/* =====================================================
+   FOUR-COLOUR DECORATIVE STRIP
+===================================================== */
 
 .footer-colour-strip {
   display: flex;
@@ -39,7 +41,9 @@
   background: #F5D98F;
 }
 
-/* Main background */
+/* =====================================================
+   MAIN BACKGROUND
+===================================================== */
 
 .footer-main {
   position: relative;
@@ -62,7 +66,9 @@
   margin-inline: auto;
 }
 
-/* Main three-column layout */
+/* =====================================================
+   MAIN THREE-COLUMN LAYOUT
+===================================================== */
 
 .footer-top {
   display: grid;
@@ -107,11 +113,14 @@
 }
 
 .footer-brand-title {
+  max-width: 380px;
   margin: 0 0 17px;
   color: #FFFFFF;
   font-size: 24px;
   font-weight: 850;
   line-height: 1.45;
+  letter-spacing: -0.3px;
+  overflow-wrap: anywhere;
 }
 
 .footer-brand-title span {
@@ -148,7 +157,9 @@
   font-weight: 650;
 }
 
-/* Social media */
+/* =====================================================
+   SOCIAL MEDIA
+===================================================== */
 
 .footer-social-icons {
   display: flex;
@@ -168,6 +179,7 @@
   border: 1px solid rgba(234, 241, 250, 0.15);
   border-radius: 10px;
   font-size: 17px;
+  text-decoration: none;
   transition:
     color 0.25s ease,
     background 0.25s ease,
@@ -284,6 +296,7 @@
 
 .footer-contact-item > div {
   min-width: 0;
+  flex: 1;
 }
 
 .footer-contact-item h5 {
@@ -311,7 +324,9 @@
   color: #F5D98F;
 }
 
-/* Contact call to action */
+/* =====================================================
+   CONTACT CALL TO ACTION
+===================================================== */
 
 .footer-connect-button {
   display: inline-flex;
@@ -384,7 +399,9 @@
   font-size: 12px;
 }
 
-/* Back to home link */
+/* =====================================================
+   BACK TO HOME LINK
+===================================================== */
 
 .footer-back-top {
   display: inline-flex;
@@ -408,6 +425,15 @@
   color: #FFFFFF;
   background: #4169E1;
   transform: translateY(-3px);
+}
+
+/* =====================================================
+   KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.dlcf-footer a:focus-visible {
+  outline: 3px solid #F5D98F;
+  outline-offset: 4px;
 }
 
 /* =====================================================
@@ -498,6 +524,21 @@
     height: 39px;
   }
 
+  .footer-contact-item > div {
+    flex: 1;
+  }
+
+  .footer-contact-item a {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-contact-intro {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
   .footer-bottom-inner {
     min-height: auto;
     flex-wrap: wrap;
@@ -539,8 +580,19 @@
     transition: none;
   }
 }
+/* ADMIN LOGIN FOOTER LINK */
 
-.dlcf-footer a:focus-visible {
-  outline: 3px solid #F5D98F;
-  outline-offset: 4px;
+.footer-admin-link {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-admin-link a {
+    font-weight: 700;
+}
+
+.footer-admin-icon {
+    margin-right: 5px;
+    color: #D8A642;
 }

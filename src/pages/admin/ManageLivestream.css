@@ -1,0 +1,331 @@
+.manage-livestream {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px;
+    background: #f5f7fb;
+    color: #263238;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.manage-livestream h1 {
+    margin-bottom: 10px;
+    color: #123b2a;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.manage-livestream > p {
+    margin-bottom: 25px;
+    color: #718096;
+    font-size: 15px;
+}
+
+.livestream-admin-message {
+    max-width: 750px;
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border: 1px solid #b7e4c7;
+    border-radius: 8px;
+    background: #eaf7ef;
+    color: #145c3b !important;
+    line-height: 1.5;
+}
+
+.livestream-admin-form-section,
+.livestream-admin-list-section {
+    padding: 28px;
+    margin-bottom: 30px;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.livestream-admin-form-section {
+    max-width: 850px;
+}
+
+.livestream-admin-form-section h2,
+.livestream-admin-list-section h2 {
+    margin: 0 0 22px;
+    color: #123b2a;
+    font-size: 21px;
+}
+
+.manage-livestream form > label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.manage-livestream input:not([type="checkbox"]),
+.manage-livestream textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #fff;
+    color: #263238;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.manage-livestream input:focus,
+.manage-livestream textarea:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12);
+}
+
+.manage-livestream textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.manage-livestream form > label.livestream-admin-checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.manage-livestream input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #198754;
+    cursor: pointer;
+}
+
+.livestream-admin-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.manage-livestream button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #145c3b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.manage-livestream button:hover {
+    background: #0d452c;
+    transform: translateY(-1px);
+}
+
+.manage-livestream button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.manage-livestream .livestream-admin-cancel {
+    background: #64748b;
+}
+
+.manage-livestream .livestream-admin-cancel:hover {
+    background: #475569;
+}
+
+.livestream-admin-list-section {
+    width: 100%;
+}
+
+.livestream-admin-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.livestream-admin-list-heading h2 {
+    margin: 0;
+}
+
+.livestream-admin-list-heading span {
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #eaf7ef;
+    color: #145c3b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.livestream-admin-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.livestream-admin-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    background: #fff;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.livestream-admin-card:hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+    transform: translateY(-2px);
+}
+
+.livestream-admin-card-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.livestream-admin-card h3 {
+    margin: 0 0 12px;
+    color: #123b2a;
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.livestream-admin-card-content > p {
+    margin: 0 0 13px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.livestream-admin-card-content > a {
+    color: #145c3b;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.livestream-admin-card-content > a:hover {
+    text-decoration: underline;
+}
+
+.livestream-status {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.livestream-status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.livestream-status.inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.livestream-admin-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f4;
+}
+
+.livestream-admin-card-actions button {
+    flex: 1;
+    min-width: 75px;
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+.manage-livestream .livestream-admin-card-actions .livestream-admin-toggle {
+    background: #d97706;
+}
+
+.manage-livestream .livestream-admin-card-actions .livestream-admin-toggle:hover {
+    background: #b45309;
+}
+
+.manage-livestream .livestream-admin-card-actions .livestream-admin-delete {
+    background: #dc3545;
+}
+
+.manage-livestream .livestream-admin-card-actions .livestream-admin-delete:hover {
+    background: #b02a37;
+}
+
+.livestream-admin-empty {
+    padding: 25px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .manage-livestream {
+        padding: 20px 15px;
+    }
+
+    .manage-livestream h1 {
+        font-size: 24px;
+    }
+
+    .livestream-admin-form-section,
+    .livestream-admin-list-section {
+        padding: 20px 15px;
+    }
+
+    .livestream-admin-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .manage-livestream {
+        padding: 15px 10px;
+    }
+
+    .manage-livestream h1 {
+        font-size: 21px;
+    }
+
+    .livestream-admin-form-section,
+    .livestream-admin-list-section {
+        padding: 18px 12px;
+    }
+
+    .livestream-admin-card {
+        padding: 16px;
+    }
+
+    .livestream-admin-card-title {
+        flex-direction: column;
+    }
+
+    .livestream-admin-card-actions {
+        flex-direction: column;
+    }
+
+    .livestream-admin-card-actions button {
+        width: 100%;
+    }
+}

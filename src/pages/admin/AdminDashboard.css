@@ -1,0 +1,502 @@
+
+.dlcf-dashboard-content {
+    width: 100%;
+    color: #334155;
+}
+
+/* SECTION HEADINGS */
+.dlcf-dashboard-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.dlcf-dashboard-section-heading h3 {
+    margin: 0 0 6px;
+    color: #102B46;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.dlcf-dashboard-section-heading p {
+    margin: 0;
+    color: #8491A3;
+    font-size: 12px;
+}
+
+.dlcf-statistics-heading-icon {
+    color: #148A78;
+    font-size: 22px;
+}
+
+/* WELCOME */
+.dlcf-dashboard-welcome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 205px;
+    margin-bottom: 30px;
+    padding: 35px;
+    overflow: hidden;
+    color: white;
+    background: linear-gradient(120deg, #102B46, #1C496B);
+    border-radius: 14px;
+}
+
+.dlcf-dashboard-welcome-text {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.dlcf-dashboard-eyebrow {
+    color: #D8A642;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.dlcf-dashboard-welcome h2 {
+    margin: 13px 0 10px;
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.dlcf-dashboard-welcome p {
+    max-width: 550px;
+    margin: 0;
+    color: #D3DFEB;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.dlcf-dashboard-welcome-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 8px 12px;
+    color: #E8F7F2;
+    background: rgba(20,138,120,0.25);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dlcf-status-dot {
+    width: 8px;
+    height: 8px;
+    background: #40D6A0;
+    border-radius: 50%;
+}
+
+.dlcf-dashboard-watermark {
+    position: absolute;
+    right: 40px;
+    color: rgba(255,255,255,0.07);
+    font-size: 150px;
+}
+
+/* ACCOUNT OVERVIEW */
+.dlcf-dashboard-account {
+    margin-bottom: 35px;
+}
+
+.dlcf-dashboard-account-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dlcf-dashboard-account-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 19px;
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+}
+
+.dlcf-account-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    color: #148A78;
+    background: #E7F5F1;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.dlcf-dashboard-account-card div:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 6px;
+}
+
+.dlcf-dashboard-account-card span {
+    color: #8491A3;
+    font-size: 11px;
+}
+
+.dlcf-dashboard-account-card strong {
+    overflow-wrap: anywhere;
+    color: #102B46;
+    font-size: 12px;
+}
+
+/* STATISTICS */
+.dlcf-dashboard-statistics {
+    margin-bottom: 35px;
+}
+
+.dlcf-statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dlcf-statistics-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px;
+    color: inherit;
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.dlcf-statistics-card:hover {
+    border-color: #148A78;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(16,43,70,0.07);
+}
+
+.dlcf-statistics-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.dlcf-statistics-icon.blue,
+.dlcf-action-icon.blue {
+    color: #4169E1;
+    background: #EDF1FF;
+}
+
+.dlcf-statistics-icon.green,
+.dlcf-action-icon.green {
+    color: #148A78;
+    background: #E7F5F1;
+}
+
+.dlcf-statistics-icon.purple,
+.dlcf-action-icon.purple {
+    color: #805AD5;
+    background: #F1ECFF;
+}
+
+.dlcf-statistics-icon.orange,
+.dlcf-action-icon.orange {
+    color: #D97706;
+    background: #FFF4E5;
+}
+
+.dlcf-statistics-icon.teal,
+.dlcf-action-icon.teal {
+    color: #0D9488;
+    background: #E6F7F5;
+}
+
+.dlcf-statistics-icon.red,
+.dlcf-action-icon.red {
+    color: #DC5353;
+    background: #FFF0F0;
+}
+
+.dlcf-statistics-icon.indigo {
+    color: #4F46E5;
+    background: #EEF0FF;
+}
+
+.dlcf-statistics-icon.gold {
+    color: #A8791D;
+    background: #FFF5DA;
+}
+
+.dlcf-statistics-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+
+.dlcf-statistics-info span {
+    color: #8491A3;
+    font-size: 10px;
+}
+
+.dlcf-statistics-info strong {
+    color: #102B46;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.dlcf-statistics-arrow {
+    margin-left: auto;
+    color: #B0BCC9;
+    font-size: 12px;
+}
+
+/* QUICK ACTIONS */
+.dlcf-dashboard-actions {
+    margin-bottom: 35px;
+}
+
+.dlcf-dashboard-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.dlcf-dashboard-action-card {
+    padding: 21px;
+    color: inherit;
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.dlcf-dashboard-action-card:hover {
+    border-color: #D8A642;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(16,43,70,0.07);
+}
+
+.dlcf-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.dlcf-dashboard-action-card h4 {
+    margin: 0 0 9px;
+    color: #102B46;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.dlcf-dashboard-action-card p {
+    min-height: 38px;
+    margin: 0 0 17px;
+    color: #8491A3;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.dlcf-dashboard-action-card > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #148A78;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* SUPER ADMIN CONTROLS */
+.dlcf-super-admin-controls {
+    margin-bottom: 30px;
+    padding: 24px;
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+.dlcf-super-admin-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.dlcf-super-admin-main-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    color: #A8791D;
+    background: #FFF5DA;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.dlcf-super-admin-heading h3 {
+    margin: 0 0 6px;
+    color: #102B46;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.dlcf-super-admin-heading p {
+    margin: 0;
+    color: #8491A3;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.dlcf-super-admin-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.dlcf-super-admin-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    color: inherit;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.dlcf-super-admin-action:hover {
+    border-color: #148A78;
+    background: #F0F8F5;
+}
+
+.dlcf-super-admin-action > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    color: #148A78;
+    background: #E7F5F1;
+    border-radius: 9px;
+}
+
+.dlcf-super-admin-action > span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+
+.dlcf-super-admin-action strong {
+    color: #102B46;
+    font-size: 11px;
+}
+
+.dlcf-super-admin-action small {
+    color: #8491A3;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.dlcf-super-admin-action > svg {
+    margin-left: auto;
+    color: #148A78;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .dlcf-statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dlcf-dashboard-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .dlcf-dashboard-welcome {
+        min-height: 190px;
+        padding: 25px;
+    }
+
+    .dlcf-dashboard-welcome h2 {
+        font-size: 22px;
+    }
+
+    .dlcf-dashboard-watermark {
+        right: 15px;
+        font-size: 100px;
+    }
+
+    .dlcf-dashboard-account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dlcf-super-admin-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .dlcf-statistics-grid,
+    .dlcf-dashboard-actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dlcf-dashboard-welcome {
+        padding: 22px 18px;
+    }
+
+    .dlcf-dashboard-welcome h2 {
+        font-size: 19px;
+    }
+
+    .dlcf-dashboard-welcome p {
+        font-size: 11px;
+    }
+
+    .dlcf-dashboard-section-heading h3 {
+        font-size: 16px;
+    }
+
+    .dlcf-super-admin-controls {
+        padding: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dlcf-statistics-card,
+    .dlcf-dashboard-action-card,
+    .dlcf-super-admin-action {
+        transition: none;
+    }
+}

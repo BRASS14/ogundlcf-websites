@@ -1,429 +1,341 @@
 
-.dlcf-member-page {
-  --member-navy: #102b46;
-  --member-dark: #091b2e;
-  --member-blue: #4169e1;
-  --member-gold: #d8a642;
-  --member-teal: #148a78;
-  --member-cream: #fff4df;
-  --member-ice: #eaf1fa;
-  --member-text: #334155;
-  color: var(--member-text);
-  overflow: hidden;
+/* =========================================
+   DLCF MEMBER REGISTRATION PAGE
+   NAVY BLUE & GOLD THEME
+========================================= */
+
+.dlcf-registration-page {
+    width: min(960px, 94%);
+    margin: 45px auto 80px;
+    color: #263247;
+    font-family: "Poppins", sans-serif;
 }
 
-.dlcf-member-page * {
-  box-sizing: border-box;
+/* Main registration card */
+.dlcf-registration-card {
+    position: relative;
+    padding: clamp(22px, 5vw, 48px);
+    overflow: hidden;
+    border: 1px solid #e6eaf0;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 18px 50px rgba(8, 35, 78, 0.09);
 }
 
-.member-hero {
-  position: relative;
-  padding: 78px 0 85px;
-  background:
-    radial-gradient(circle at 85% 15%, #4169e14d, transparent 30%),
-    radial-gradient(circle at 10% 100%, #148a7840, transparent 35%),
-    linear-gradient(125deg, var(--member-dark), var(--member-navy) 65%, #164b65);
-  color: #fff;
+.dlcf-registration-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #09234b, #16477f, #ffc857);
 }
 
-.member-hero::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 5px;
-  background: linear-gradient(
-    90deg,
-    var(--member-gold),
-    var(--member-teal),
-    var(--member-blue)
-  );
-  content: "";
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.dlcf-registration-heading {
+    text-align: center;
+    margin-bottom: 42px;
 }
 
-.member-hero-content {
-  max-width: 850px;
-  text-align: center;
+.dlcf-registration-heading p {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 200, 87, 0.35);
+    border-radius: 30px;
+    background: #fff8e8;
+    color: #d49a16;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
 }
 
-.member-eyebrow {
-  display: inline-block;
-  margin-bottom: 14px;
-  color: var(--member-gold);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 2px;
+.dlcf-registration-heading h1 {
+    margin: 8px 0 12px;
+    color: #09234b;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.2;
 }
 
-.member-hero h1 {
-  margin: 0 0 18px;
-  color: #fff;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.15;
+.dlcf-registration-heading span {
+    display: block;
+    max-width: 620px;
+    margin: 0 auto;
+    color: #6b7280;
+    font-size: 0.96rem;
+    line-height: 1.7;
 }
 
-.member-hero p {
-  max-width: 690px;
-  margin: 0 auto;
-  color: #e5edf7;
-  font-size: 1.05rem;
-  line-height: 1.8;
+/* =========================================
+   FORM SECTION HEADINGS
+========================================= */
+
+.dlcf-registration-card form h2 {
+    position: relative;
+    margin: 34px 0 20px;
+    padding: 0 0 12px 14px;
+    border-bottom: 1px solid #e6eaf0;
+    color: #09234b;
+    font-size: 1.13rem;
+    font-weight: 750;
 }
 
-.member-form-section {
-  padding-top: 65px;
-  padding-bottom: 80px;
+.dlcf-registration-card form h2::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 4px;
+    height: 22px;
+    border-radius: 5px;
+    background: #ffc857;
 }
 
-.member-form-layout {
-  display: grid;
-  grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.6fr);
-  align-items: start;
-  gap: 30px;
-  max-width: 1160px;
-  margin: 0 auto;
+/* =========================================
+   FORM GRID
+========================================= */
+
+.dlcf-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
 }
 
-.member-welcome-panel {
-  position: relative;
-  overflow: hidden;
-  padding: 34px 28px;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 100% 0%, #4169e14a, transparent 35%),
-    linear-gradient(150deg, var(--member-navy), var(--member-dark));
-  color: #fff;
+.dlcf-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #263247;
+    font-size: 0.91rem;
+    font-weight: 650;
 }
 
-.member-welcome-icon {
-  display: grid;
-  width: 58px;
-  height: 58px;
-  margin-bottom: 24px;
-  place-items: center;
-  border: 1px solid #d8a64288;
-  border-radius: 15px;
-  background: #d8a6421c;
-  color: var(--member-gold);
-  font-size: 1.4rem;
+.dlcf-form-field input,
+.dlcf-form-field select,
+.dlcf-form-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    outline: none;
+    background: #f7f9fc;
+    color: #263247;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 400;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
-.member-welcome-panel h2 {
-  margin: 0 0 14px;
-  color: #fff;
-  font-size: 1.65rem;
-  font-weight: 800;
-  line-height: 1.3;
+.dlcf-form-field input::placeholder,
+.dlcf-form-field textarea::placeholder {
+    color: #929cac;
 }
 
-.member-welcome-panel > p {
-  margin-bottom: 30px;
-  color: #d8e3f0;
-  font-size: 0.95rem;
-  line-height: 1.8;
+.dlcf-form-field input:hover,
+.dlcf-form-field select:hover,
+.dlcf-form-field textarea:hover {
+    border-color: #9aabc2;
 }
 
-.member-info-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin: 24px 0;
+.dlcf-form-field input:focus,
+.dlcf-form-field select:focus,
+.dlcf-form-field textarea:focus {
+    border-color: #d49a16;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 200, 87, 0.16);
 }
 
-.member-info-item > svg {
-  flex-shrink: 0;
-  margin-top: 4px;
-  color: var(--member-gold);
-  font-size: 1.1rem;
+.dlcf-form-field select {
+    cursor: pointer;
 }
 
-.member-info-item div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+.dlcf-form-field textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
 }
 
-.member-info-item strong {
-  color: #fff;
-  font-size: 0.95rem;
+/* Full-width fields */
+.dlcf-form-full {
+    grid-column: 1 / -1;
 }
 
-.member-info-item span {
-  color: #d8e3f0;
-  font-size: 0.87rem;
-  line-height: 1.65;
+/* =========================================
+   VALIDATION MESSAGES
+========================================= */
+
+.dlcf-field-error,
+.dlcf-form-error {
+    color: #b42318;
+    font-size: 0.83rem;
+    font-weight: 500;
+    line-height: 1.5;
 }
 
-.member-verse {
-  margin-top: 35px;
-  padding: 20px;
-  border-left: 3px solid var(--member-gold);
-  border-radius: 0 10px 10px 0;
-  background: #ffffff0b;
+.dlcf-form-field [aria-invalid="true"] {
+    border-color: #b42318;
+    background: #fffafa;
 }
 
-.member-verse > span {
-  display: block;
-  height: 24px;
-  color: var(--member-gold);
-  font-size: 2.6rem;
-  font-weight: 800;
-  line-height: 1;
+.dlcf-form-field [aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.09);
 }
 
-.member-verse p {
-  margin: 8px 0 12px;
-  color: #f1f5f9;
-  font-size: 0.92rem;
-  font-style: italic;
-  line-height: 1.8;
+/* General error message */
+.dlcf-form-error {
+    display: block;
+    margin: 18px 0;
+    padding: 13px 16px;
+    border: 1px solid #f2c5c2;
+    border-radius: 9px;
+    background: #fff3f2;
 }
 
-.member-verse strong {
-  color: var(--member-gold);
-  font-size: 0.85rem;
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.dlcf-form-success {
+    margin: 20px 0;
+    padding: 18px 20px;
+    border: 1px solid #b9e3c8;
+    border-radius: 11px;
+    background: #effaf3;
+    color: #176b3a;
+    font-size: 0.94rem;
+    line-height: 1.7;
 }
 
-.member-form-card {
-  min-width: 0;
-  padding: 36px;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 12px 40px #102b4610;
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.dlcf-form-submit {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 32px;
+    padding: 14px 22px;
+    border: 2px solid #09234b;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #09234b, #16477f);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(8, 35, 78, 0.17);
+    transition: background 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
-.member-form-heading {
-  margin-bottom: 28px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid #e8edf3;
+.dlcf-form-submit:hover:not(:disabled) {
+    border-color: #ffc857;
+    background: #ffc857;
+    color: #09234b;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(8, 35, 78, 0.15);
 }
 
-.member-form-heading > span {
-  color: var(--member-teal);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 1.6px;
+.dlcf-form-submit:active:not(:disabled) {
+    transform: translateY(0);
 }
 
-.member-form-heading h2 {
-  margin: 9px 0 8px;
-  color: var(--member-navy);
-  font-size: 1.8rem;
-  font-weight: 800;
+.dlcf-form-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    box-shadow: none;
 }
 
-.member-form-heading p {
-  margin: 0;
-  color: #64748b;
-  font-size: 0.9rem;
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.dlcf-registration-page input:focus-visible,
+.dlcf-registration-page select:focus-visible,
+.dlcf-registration-page textarea:focus-visible,
+.dlcf-registration-page button:focus-visible {
+    outline: 3px solid #d49a16;
+    outline-offset: 3px;
 }
 
-.member-form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 20px;
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+    .dlcf-registration-page {
+        width: 94%;
+        margin: 25px auto 50px;
+    }
+
+    .dlcf-registration-card {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .dlcf-registration-heading {
+        margin-bottom: 30px;
+    }
+
+    .dlcf-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .dlcf-form-full {
+        grid-column: auto;
+    }
+
+    .dlcf-registration-card form h2 {
+        margin-top: 28px;
+    }
 }
 
-.member-field {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 9px;
+@media (max-width: 420px) {
+    .dlcf-registration-card {
+        padding: 22px 15px;
+    }
+
+    .dlcf-registration-heading h1 {
+        font-size: 1.65rem;
+    }
+
+    .dlcf-form-field input,
+    .dlcf-form-field select,
+    .dlcf-form-field textarea {
+        font-size: 0.9rem;
+    }
+
+    .dlcf-form-submit {
+        min-height: 49px;
+    }
 }
 
-.member-field-full {
-  grid-column: 1 / -1;
-}
-
-.member-field label {
-  color: var(--member-navy);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.member-field input,
-.member-field select,
-.member-field textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 49px;
-  padding: 13px 14px;
-  border: 1px solid #d5deea;
-  border-radius: 8px;
-  outline: none;
-  background: #fbfcfe;
-  color: var(--member-text);
-  font: inherit;
-  font-size: 0.94rem;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
-.member-field textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.member-field input::placeholder,
-.member-field textarea::placeholder {
-  color: #94a3b8;
-}
-
-.member-field input:focus,
-.member-field select:focus,
-.member-field textarea:focus {
-  border-color: var(--member-blue);
-  background: #fff;
-  box-shadow: 0 0 0 3px #4169e120;
-}
-
-.member-input-wrap {
-  position: relative;
-}
-
-.member-input-wrap > svg {
-  position: absolute;
-  top: 50%;
-  left: 14px;
-  z-index: 1;
-  color: var(--member-teal);
-  font-size: 0.95rem;
-  pointer-events: none;
-  transform: translateY(-50%);
-}
-
-.member-input-wrap input {
-  padding-left: 40px;
-}
-
-.member-privacy-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 25px;
-  padding: 15px;
-  border: 1px solid #d8e7f7;
-  border-radius: 9px;
-  background: var(--member-ice);
-}
-
-.member-privacy-note > svg {
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: var(--member-blue);
-}
-
-.member-privacy-note p {
-  margin: 0;
-  color: #475569;
-  font-size: 0.84rem;
-  line-height: 1.7;
-}
-
-.member-form-status {
-  margin-top: 20px;
-  padding: 14px 16px;
-  border: 1px solid #e8c77e;
-  border-radius: 8px;
-  background: var(--member-cream);
-  color: var(--member-navy);
-  font-size: 0.9rem;
-  line-height: 1.7;
-}
-
-.member-submit-btn {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 25px;
-  padding: 16px 22px;
-  border: 2px solid var(--member-gold);
-  border-radius: 9px;
-  background: var(--member-gold);
-  color: var(--member-dark);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.98rem;
-  font-weight: 800;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.member-submit-btn:hover {
-  transform: translateY(-2px);
-  background: #e5b955;
-  box-shadow: 0 8px 20px #d8a64235;
-}
-
-.member-submit-btn:focus-visible {
-  outline: 3px solid var(--member-blue);
-  outline-offset: 3px;
-}
-
-@media (max-width: 991px) {
-  .member-form-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .member-welcome-panel {
-    padding: 30px;
-  }
-
-  .member-verse {
-    margin-top: 25px;
-  }
-}
-
-@media (max-width: 575px) {
-  .member-hero {
-    padding: 60px 0 65px;
-  }
-
-  .member-form-section {
-    padding-top: 35px;
-    padding-bottom: 45px;
-  }
-
-  .member-form-card {
-    padding: 23px 18px;
-    border-radius: 13px;
-  }
-
-  .member-welcome-panel {
-    padding: 25px 22px;
-  }
-
-  .member-form-grid {
-    grid-template-columns: 1fr;
-    gap: 19px;
-  }
-
-  .member-field-full {
-    grid-column: auto;
-  }
-
-  .member-form-heading h2 {
-    font-size: 1.55rem;
-  }
-}
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .member-field input,
-  .member-field select,
-  .member-field textarea,
-  .member-submit-btn {
-    transition: none;
-  }
-
-  .member-submit-btn:hover {
-    transform: none;
-  }
+    .dlcf-registration-page *,
+    .dlcf-registration-page *::before,
+    .dlcf-registration-page *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }

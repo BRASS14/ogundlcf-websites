@@ -79,9 +79,7 @@
   justify-content: center;
   color: #F1F5FC;
   font-size: 14px;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .dlcf-topbar-socials a:hover {
@@ -118,14 +116,14 @@
 }
 
 /* =====================================================
-   LOGO AND BRANDING
+   LOGO AND BRANDING — TWO LOGOS
 ===================================================== */
 
 .dlcf-brand {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   color: var(--navy);
   text-decoration: none;
 }
@@ -134,22 +132,43 @@
   color: var(--navy);
 }
 
-.dlcf-logo {
-  display: block;
-  width: 56px;
-  height: 56px;
+.dlcf-logo-group {
+  display: flex;
   flex-shrink: 0;
-  object-fit: contain;
-  background: var(--white);
-  border: 1px solid #E7ECF4;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 9px;
+  background: #FFFFFF;
+  border: 1px solid var(--gold);
   border-radius: 12px;
   box-shadow: 0 3px 12px rgba(16, 43, 70, 0.08);
+}
+
+.dlcf-logo {
+  display: block;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: center;
+  background: #FFFFFF;
+  border: none;
+  border-radius: 7px;
+}
+
+.dlcf-logo-divider {
+  display: block;
+  width: 1px;
+  height: 34px;
+  flex-shrink: 0;
+  background: #DCE5F0;
 }
 
 .dlcf-brand-text {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .dlcf-brand-text strong {
@@ -202,16 +221,14 @@
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  padding: 9px 9px;
+  padding: 9px;
   color: var(--nav-text);
   border-radius: 7px;
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .dlcf-nav-link::after {
@@ -300,6 +317,51 @@
 }
 
 /* =====================================================
+   ADMIN LOGIN BUTTON
+===================================================== */
+
+.dlcf-admin-login {
+  display: inline-flex;
+  min-height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  color: var(--navy);
+  background: var(--white);
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.dlcf-admin-login svg {
+  font-size: 13px;
+  color: var(--teal);
+}
+
+.dlcf-admin-login:hover {
+  color: var(--white);
+  background: var(--navy);
+  border-color: var(--navy);
+  box-shadow: 0 5px 15px rgba(16, 43, 70, 0.15);
+  transform: translateY(-2px);
+}
+
+.dlcf-admin-login:hover svg {
+  color: var(--gold);
+}
+
+/* =====================================================
    MOBILE MENU BUTTON
 ===================================================== */
 
@@ -320,9 +382,7 @@
   border-radius: 9px;
   font-size: 19px;
   cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .dlcf-menu-toggle:hover {
@@ -368,6 +428,13 @@
   }
 }
 
+@media (max-width: 1350px) and (min-width: 1051px) {
+  .dlcf-admin-login {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+}
+
 /* =====================================================
    TABLETS AND MOBILE NAVIGATION
 ===================================================== */
@@ -383,8 +450,17 @@
   }
 
   .dlcf-logo {
-    width: 49px;
-    height: 49px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .dlcf-logo-group {
+    gap: 6px;
+    padding: 5px 7px;
+  }
+
+  .dlcf-logo-divider {
+    height: 30px;
   }
 
   .dlcf-brand-text strong {
@@ -519,6 +595,31 @@
     margin-top: 2px;
   }
 
+  /* Mobile admin login */
+
+  .dlcf-nav-content > .dlcf-admin-login {
+    display: flex;
+    width: 100%;
+    min-height: 49px;
+    justify-content: center;
+    margin-top: -10px;
+    color: var(--navy);
+    background: linear-gradient(
+      135deg,
+      var(--gold-light),
+      var(--cream)
+    );
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .dlcf-nav-content > .dlcf-admin-login:hover {
+    color: var(--white);
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+
   /* Dark overlay behind the menu */
 
   .dlcf-menu-backdrop {
@@ -564,23 +665,33 @@
   }
 
   .dlcf-brand {
-    gap: 9px;
+    gap: 7px;
   }
 
   .dlcf-logo {
-    width: 43px;
-    height: 43px;
+    width: 31px;
+    height: 31px;
+    border-radius: 6px;
+  }
+
+  .dlcf-logo-group {
+    gap: 5px;
+    padding: 4px 6px;
     border-radius: 9px;
   }
 
+  .dlcf-logo-divider {
+    height: 24px;
+  }
+
   .dlcf-brand-text strong {
-    font-size: 21px;
+    font-size: 19px;
     letter-spacing: 1px;
   }
 
   .dlcf-brand-text small {
-    max-width: 190px;
-    font-size: 9px;
+    max-width: 155px;
+    font-size: 8px;
   }
 
   .dlcf-menu-toggle {
@@ -601,7 +712,8 @@
 
 .dlcf-navbar a:focus-visible,
 .dlcf-navbar button:focus-visible,
-.dlcf-topbar a:focus-visible {
+.dlcf-topbar a:focus-visible,
+.dlcf-admin-login:focus-visible {
   outline: 3px solid var(--royal-blue);
   outline-offset: 4px;
 }
@@ -613,7 +725,8 @@
   .dlcf-join-button,
   .dlcf-join-button svg,
   .dlcf-mobile-socials a,
-  .dlcf-menu-toggle {
+  .dlcf-menu-toggle,
+  .dlcf-admin-login {
     transition: none;
   }
 }

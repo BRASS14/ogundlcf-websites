@@ -1,4 +1,9 @@
 
+/* =====================================================
+   DLCF HOME PAGE — MODERN PROFESSIONAL DESIGN
+   Navy Blue | Royal Blue | Gold | Teal | Cream
+===================================================== */
+
 .dlcf-home {
   --home-navy: #102b46;
   --home-dark: #091b2e;
@@ -8,12 +13,17 @@
   --home-cream: #fff4df;
   --home-ice: #eaf1fa;
   --home-text: #334155;
+  --home-muted: #64748b;
+  --home-white: #ffffff;
 
   overflow: hidden;
   color: var(--home-text);
+  background: var(--home-white);
 }
 
-.dlcf-home * {
+.dlcf-home *,
+.dlcf-home *::before,
+.dlcf-home *::after {
   box-sizing: border-box;
 }
 
@@ -21,7 +31,13 @@
   text-decoration: none;
 }
 
-/* Hero section */
+.dlcf-home img {
+  max-width: 100%;
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
 
 .home-hero {
   position: relative;
@@ -29,8 +45,9 @@
   min-height: 610px;
   align-items: center;
   overflow: hidden;
+  isolation: isolate;
   background: var(--home-dark);
-  color: #fff;
+  color: var(--home-white);
 }
 
 .home-hero-image,
@@ -42,18 +59,24 @@
 }
 
 .home-hero-image {
+  z-index: -2;
   object-fit: cover;
   object-position: center;
 }
 
 .home-hero-overlay {
+  z-index: -1;
   background:
-    radial-gradient(circle at 85% 20%, #4169e14d, transparent 30%),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(65, 105, 225, 0.3),
+      transparent 30%
+    ),
     linear-gradient(
       90deg,
-      #091b2ef5 0%,
-      #102b46e8 48%,
-      #102b4699 100%
+      rgba(9, 27, 46, 0.96) 0%,
+      rgba(16, 43, 70, 0.91) 48%,
+      rgba(16, 43, 70, 0.6) 100%
     );
 }
 
@@ -90,10 +113,14 @@
   letter-spacing: 2px;
 }
 
+.home-eyebrow svg {
+  font-size: 1rem;
+}
+
 .home-hero h1 {
   max-width: 850px;
   margin: 0 0 24px;
-  color: #fff;
+  color: var(--home-white);
   font-size: clamp(2.6rem, 6vw, 4.7rem);
   font-weight: 800;
   line-height: 1.12;
@@ -112,6 +139,8 @@
   font-size: 1.08rem;
   line-height: 1.9;
 }
+
+/* Hero buttons */
 
 .home-hero-actions {
   display: flex;
@@ -138,6 +167,11 @@
     box-shadow 0.2s ease;
 }
 
+.home-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
 .home-btn-gold {
   border-color: var(--home-gold);
   background: var(--home-gold);
@@ -148,21 +182,27 @@
   transform: translateY(-3px);
   background: #e8b951;
   color: var(--home-dark);
-  box-shadow: 0 8px 22px #d8a64230;
+  box-shadow: 0 8px 22px rgba(216, 166, 66, 0.19);
+}
+
+.home-btn-gold:hover svg {
+  transform: translateX(3px);
 }
 
 .home-btn-outline {
-  border-color: #ffffffa8;
-  background: #ffffff0b;
-  color: #fff;
+  border-color: rgba(255, 255, 255, 0.66);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--home-white);
 }
 
 .home-btn-outline:hover {
   transform: translateY(-3px);
   border-color: var(--home-gold);
-  background: #ffffff12;
+  background: rgba(255, 255, 255, 0.1);
   color: var(--home-gold);
 }
+
+/* Hero motto */
 
 .home-hero-note {
   display: flex;
@@ -171,18 +211,22 @@
   margin-top: 34px;
   color: #dbe7f3;
   font-size: 0.9rem;
+  line-height: 1.7;
 }
 
 .home-hero-note svg {
+  flex-shrink: 0;
   color: var(--home-gold);
   font-size: 1.15rem;
 }
 
-/* Welcome section */
+/* =====================================================
+   WELCOME SECTION
+===================================================== */
 
 .home-welcome-section {
   padding: 85px 0;
-  background: #fff;
+  background: var(--home-white);
 }
 
 .home-welcome-grid {
@@ -237,17 +281,24 @@
   margin-top: 8px;
   color: var(--home-blue);
   font-weight: 800;
+  transition: color 0.2s ease;
 }
 
 .home-text-link:hover {
   color: var(--home-teal);
 }
 
-/* Highlight cards */
+/* =====================================================
+   HIGHLIGHTS SECTION
+===================================================== */
 
 .home-highlights-section {
   padding: 85px 0 95px;
-  background: linear-gradient(140deg, #f8fbff, var(--home-ice));
+  background: linear-gradient(
+    140deg,
+    #f8fbff,
+    var(--home-ice)
+  );
 }
 
 .home-section-heading {
@@ -262,7 +313,7 @@
 
 .home-section-heading > p {
   margin: 0;
-  color: #64748b;
+  color: var(--home-muted);
   font-size: 1rem;
   line-height: 1.85;
 }
@@ -271,6 +322,8 @@
   margin-right: auto;
   margin-left: auto;
 }
+
+/* Highlight card grid */
 
 .home-highlight-grid {
   display: grid;
@@ -287,8 +340,8 @@
   border: 1px solid #e0e8f2;
   border-top: 4px solid var(--home-blue);
   border-radius: 13px;
-  background: #fff;
-  box-shadow: 0 8px 28px #102b460b;
+  background: var(--home-white);
+  box-shadow: 0 8px 28px rgba(16, 43, 70, 0.05);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -296,7 +349,7 @@
 
 .home-highlight-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 16px 35px #102b4616;
+  box-shadow: 0 16px 35px rgba(16, 43, 70, 0.09);
 }
 
 .home-highlight-card.highlight-teal {
@@ -306,6 +359,8 @@
 .home-highlight-card.highlight-gold {
   border-top-color: var(--home-gold);
 }
+
+/* Highlight icons */
 
 .home-highlight-icon {
   display: grid;
@@ -329,17 +384,20 @@
   color: #9a6a10;
 }
 
+/* Highlight card content */
+
 .home-highlight-card h3 {
   margin: 0 0 12px;
   color: var(--home-navy);
   font-size: 1.25rem;
   font-weight: 800;
+  line-height: 1.4;
 }
 
 .home-highlight-card > p {
   flex: 1;
   margin: 0 0 22px;
-  color: #64748b;
+  color: var(--home-muted);
   font-size: 0.94rem;
   line-height: 1.85;
 }
@@ -351,6 +409,7 @@
   color: var(--home-blue);
   font-size: 0.9rem;
   font-weight: 800;
+  transition: color 0.2s ease;
 }
 
 .home-card-link:hover {
@@ -358,8 +417,7 @@
 }
 
 .home-card-link svg,
-.home-text-link svg,
-.home-btn svg {
+.home-text-link svg {
   transition: transform 0.2s ease;
 }
 
@@ -368,15 +426,25 @@
   transform: translateX(4px);
 }
 
-/* Commitment section */
+/* =====================================================
+   FELLOWSHIP VALUES SECTION
+===================================================== */
 
 .home-values-section {
   position: relative;
   padding: 85px 0;
   background:
-    radial-gradient(circle at 90% 20%, #4169e138, transparent 30%),
-    linear-gradient(120deg, var(--home-navy), var(--home-dark));
-  color: #fff;
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(65, 105, 225, 0.22),
+      transparent 30%
+    ),
+    linear-gradient(
+      120deg,
+      var(--home-navy),
+      var(--home-dark)
+    );
+  color: var(--home-white);
   text-align: center;
 }
 
@@ -390,9 +458,9 @@
   height: 66px;
   margin: 0 auto 25px;
   place-items: center;
-  border: 1px solid #d8a64270;
+  border: 1px solid rgba(216, 166, 66, 0.44);
   border-radius: 18px;
-  background: #d8a64217;
+  background: rgba(216, 166, 66, 0.09);
   color: var(--home-gold);
   font-size: 1.6rem;
 }
@@ -403,7 +471,7 @@
 
 .home-values-content h2 {
   margin-bottom: 20px;
-  color: #fff;
+  color: var(--home-white);
 }
 
 .home-values-content > p {
@@ -414,7 +482,9 @@
   line-height: 1.9;
 }
 
-/* Responsive layouts */
+/* =====================================================
+   TABLET RESPONSIVENESS
+===================================================== */
 
 @media (max-width: 991px) {
   .home-hero {
@@ -435,6 +505,10 @@
   }
 }
 
+/* =====================================================
+   MOBILE RESPONSIVENESS
+===================================================== */
+
 @media (max-width: 575px) {
   .home-hero {
     min-height: auto;
@@ -443,8 +517,8 @@
   .home-hero-overlay {
     background: linear-gradient(
       100deg,
-      #091b2ef5,
-      #102b46d9
+      rgba(9, 27, 46, 0.96),
+      rgba(16, 43, 70, 0.85)
     );
   }
 
@@ -465,6 +539,7 @@
 
   .home-hero-content > p {
     font-size: 0.97rem;
+    line-height: 1.8;
   }
 
   .home-hero-actions {
@@ -506,10 +581,21 @@
   .home-section-heading {
     margin-bottom: 32px;
   }
+
+  .home-welcome-heading h2,
+  .home-section-heading h2,
+  .home-values-content h2 {
+    font-size: 1.9rem;
+  }
 }
+
+/* =====================================================
+   ACCESSIBILITY — REDUCED MOTION
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .home-btn,
+  .home-btn svg,
   .home-highlight-card,
   .home-card-link svg,
   .home-text-link svg {
@@ -522,4 +608,13 @@
   .home-text-link:hover svg {
     transform: none;
   }
+}
+
+/* =====================================================
+   KEYBOARD FOCUS
+===================================================== */
+
+.dlcf-home a:focus-visible {
+  outline: 3px solid var(--home-gold);
+  outline-offset: 4px;
 }

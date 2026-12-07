@@ -1,0 +1,354 @@
+
+:root {
+    --admin-navy: #102B46;
+    --admin-navy-dark: #091B2E;
+    --admin-gold: #D8A642;
+    --admin-teal: #148A78;
+    --admin-bg: #F4F7FB;
+    --admin-white: #FFFFFF;
+    --admin-text: #334155;
+    --admin-muted: #8491A3;
+    --admin-border: #E2E8F0;
+}
+
+.dlcf-admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--admin-bg);
+}
+
+/* SIDEBAR */
+.dlcf-admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    width: 265px;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--admin-navy-dark);
+    color: var(--admin-white);
+    transition: transform 0.3s ease;
+}
+
+.dlcf-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 23px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.dlcf-admin-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    color: var(--admin-navy);
+    background: var(--admin-gold);
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.dlcf-admin-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dlcf-admin-brand-text strong {
+    font-size: 16px;
+}
+
+.dlcf-admin-brand-text span {
+    color: #B7C7D8;
+    font-size: 11px;
+}
+
+.dlcf-admin-close {
+    display: none;
+    margin-left: auto;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 19px;
+}
+
+/* ROLE */
+.dlcf-admin-role {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 14px;
+    padding: 14px;
+    color: var(--admin-gold);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(216,166,66,0.25);
+    border-radius: 10px;
+}
+
+.dlcf-admin-role > svg {
+    font-size: 22px;
+}
+
+.dlcf-admin-role div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dlcf-admin-role strong {
+    font-size: 12px;
+}
+
+.dlcf-admin-role span {
+    color: #B7C7D8;
+    font-size: 10px;
+}
+
+/* NAVIGATION */
+.dlcf-admin-navigation {
+    flex: 1;
+    padding: 5px 13px 20px;
+}
+
+.dlcf-nav-heading {
+    display: block;
+    margin: 18px 8px 10px;
+    color: #91A5BA;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.super-heading {
+    color: var(--admin-gold);
+}
+
+.dlcf-admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 44px;
+    margin-bottom: 5px;
+    padding: 10px 12px;
+    color: #C7D3DF;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.dlcf-admin-nav-link svg {
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+.dlcf-admin-nav-link:hover,
+.dlcf-admin-nav-link.active {
+    color: var(--admin-white);
+    background: rgba(216,166,66,0.15);
+}
+
+.dlcf-admin-nav-link.active {
+    border-left: 3px solid var(--admin-gold);
+}
+
+.dlcf-admin-sidebar-footer {
+    padding: 15px 13px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.dlcf-admin-logout {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: #FFB7B7;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dlcf-admin-logout:hover {
+    background: rgba(220,53,69,0.15);
+}
+
+.dlcf-admin-logout:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* MAIN */
+.dlcf-admin-main {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 265px);
+    min-height: 100vh;
+    margin-left: 265px;
+}
+
+.dlcf-admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 85px;
+    padding: 15px 30px;
+    background: var(--admin-white);
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.dlcf-admin-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dlcf-admin-topbar h1 {
+    margin: 0 0 5px;
+    color: var(--admin-navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.dlcf-admin-topbar p {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.dlcf-admin-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--admin-navy);
+    text-decoration: none;
+}
+
+.dlcf-admin-user > svg {
+    color: var(--admin-teal);
+    font-size: 34px;
+}
+
+.dlcf-admin-user div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dlcf-admin-user strong {
+    font-size: 12px;
+}
+
+.dlcf-admin-user span {
+    color: var(--admin-muted);
+    font-size: 10px;
+}
+
+.dlcf-admin-menu-toggle {
+    display: none;
+    color: var(--admin-navy);
+    background: transparent;
+    border: none;
+    font-size: 21px;
+}
+
+.dlcf-admin-page-content {
+    flex: 1;
+    width: 100%;
+    padding: 28px;
+}
+
+.dlcf-admin-footer {
+    padding: 18px;
+    color: var(--admin-muted);
+    font-size: 11px;
+    text-align: center;
+    border-top: 1px solid var(--admin-border);
+}
+
+.dlcf-admin-overlay {
+    display: none;
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 1050px) {
+    .dlcf-admin-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .dlcf-admin-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .dlcf-admin-close,
+    .dlcf-admin-menu-toggle {
+        display: block;
+    }
+
+    .dlcf-admin-main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .dlcf-admin-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        display: block;
+        background: rgba(0,0,0,0.55);
+        border: none;
+    }
+
+    .dlcf-admin-page-content {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dlcf-admin-topbar {
+        min-height: 72px;
+        padding: 12px 15px;
+    }
+
+    .dlcf-admin-topbar h1 {
+        font-size: 15px;
+    }
+
+    .dlcf-admin-topbar p {
+        font-size: 10px;
+    }
+
+    .dlcf-admin-user div {
+        display: none;
+    }
+
+    .dlcf-admin-user > svg {
+        font-size: 29px;
+    }
+
+    .dlcf-admin-page-content {
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dlcf-admin-sidebar,
+    .dlcf-admin-nav-link {
+        transition: none;
+    }
+}

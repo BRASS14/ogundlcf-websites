@@ -1,26 +1,60 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="DLCF Websites" />
+
+    <meta
+      name="description"
+      content="Deeper Life Corpers Fellowship Websites Ogun State Central. Growing in grace, truth and the knowledge of Christ."
+    />
+
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link 
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" 
-      rel="stylesheet"
-    >
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <title>DLCF Websites</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GitHub Pages React Router Support -->
+    <script>
+      (function () {
+        const redirect = window.location.search;
+
+        if (redirect.startsWith("?/")) {
+          const route = redirect.slice(2).split("&")[0]
+            .replace(/~and~/g, "&");
+
+          window.history.replaceState(
+            null,
+            "",
+            "/ogundlcf-websites/" + route +
+            window.location.hash
+          );
+        }
+      })();
+    </script>
+
+    <title>
+      Deeper Life Corpers Fellowship Websites Ogun State Central
+    </title>
   </head>
+
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      You need to enable JavaScript to run this website.
+    </noscript>
+
     <div id="root"></div>
   </body>
 </html>

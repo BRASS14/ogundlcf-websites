@@ -1,327 +1,182 @@
-
-
 import React, { useState } from "react";
-import {
-  FaUser,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaCalendarAlt,
-  FaMapMarkerAlt,
-  FaGraduationCap,
-  FaChurch,
-  FaPaperPlane,
-  FaInfoCircle,
-} from "react-icons/fa";
+import api from "../services/api";
 import "./Form.css";
 
-const initialFormData = {
+const initialForm = {
   name: "",
+  date_of_birth: "",
   email: "",
-  phone: "",
+  phone_number: "",
   gender: "",
-  dob: "",
-  ppa: "",
-  localGov: "",
-  stateOfOrigin: "",
   denomination: "",
-  course: "",
-  address: "",
-  message: "",
+  batch: "",
+  year: new Date().getFullYear().toString(),
+  stream: "",
+  ppa: "",
+  local_government_deployed_to: "",
+  state_of_origin: "",
+  course_of_study: "",
+  residential_address: "",
+  additional_information: "",
 };
 
-const Form = () => {
-  const [formData, setFormData] = useState(initialFormData);
-  const [status, setStatus] = useState("");
+export default function Form() {
+  const [form, setForm] = useState(initialForm);
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
 
-  const handleChange = (e) => {
-    const { id, value } = e.target;
-
-    setFormData((previous) => ({
-      ...previous,
-      [id]: value,
-    }));
-
-    if (status) setStatus("");
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+    setFieldErrors((current) => ({ ...current, [name]: "" }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setSubmitting(true);
+    setSuccess("");
+    setError("");
+    setFieldErrors({});
 
-    // Connect a backend or form service here to securely
-    // transmit and store member information.
-    setStatus(
-      "This form is not connected to a submission service yet. Your information has not been sent or saved."
-    );
+    try {
+      const response = await api.post("/api/registrations", form);
+      setSuccess(
+        `Registration submitted successfully. Your reference number is ${
+          response.data?.registration?.registration_reference || "provided in your confirmation"
+        }.`
+      );
+      setForm(initialForm);
+    } catch (err) {
+      const errors = err.response?.data?.errors;
+      if (errors) {
+        const mapped = {};
+        Object.entries(errors).forEach(([key, messages]) => {
+          mapped[key] = Array.isArray(messages) ? messages[0] : messages;
+        });
+        setFieldErrors(mapped);
+        setError("Please review the highlighted fields.");
+      } else {
+        setError(
+          err.response?.data?.message ||
+            "Your registration could not be submitted. Please try again."
+        );
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  const input = (name, label, type = "text", required = true, extra = {}) => (
+    <label className="dlcf-form-field" key={name}>
+      <span>{label}{required ? " *" : ""}</span>
+      <input
+        type={type}
+        name={name}
+        value={form[name]}
+        onChange={handleChange}
+        required={required}
+        maxLength={extra.maxLength || 255}
+        min={extra.min}
+        max={extra.max}
+        placeholder={extra.placeholder || ""}
+        aria-invalid={Boolean(fieldErrors[name])}
+      />
+      {fieldErrors[name] && <small className="dlcf-field-error">{fieldErrors[name]}</small>}
+    </label>
+  );
+
+  const select = (name, label, options, required = true) => (
+    <label className="dlcf-form-field" key={name}>
+      <span>{label}{required ? " *" : ""}</span>
+      <select
+        name={name}
+        value={form[name]}
+        onChange={handleChange}
+        required={required}
+        aria-invalid={Boolean(fieldErrors[name])}
+      >
+        <option value="">Select {label.toLowerCase()}</option>
+        {options.map((option) => (
+          <option key={option} value={option}>{option}</option>
+        ))}
+      </select>
+      {fieldErrors[name] && <small className="dlcf-field-error">{fieldErrors[name]}</small>}
+    </label>
+  );
 
   return (
-    <main className="dlcf-member-page">
-      <section className="member-hero">
-        <div className="container member-hero-content">
-          <span className="member-eyebrow">DLCF OGUN CENTRAL</span>
-          <h1>Member Information Form</h1>
-          <p>
-            We are glad to have you as part of our fellowship. Kindly provide
-            your details to help us stay connected and serve you better.
-          </p>
-        </div>
-      </section>
+    <main className="dlcf-registration-page">
+      <section className="dlcf-registration-card">
+        <header className="dlcf-registration-heading">
+          <p>DLCF OGUN CENTRAL</p>
+          <h1>Corps Members Registration</h1>
+          <span>Please complete the form below. Fields marked * are required.</span>
+        </header>
 
-      <section className="container member-form-section">
-        <div className="member-form-layout">
-          <aside className="member-welcome-panel">
-            <div className="member-welcome-icon">
-              <FaUser aria-hidden="true" />
-            </div>
-
-            <h2>Let's Get to Know You</h2>
-            <p>
-              Your details help us maintain fellowship records and communicate
-              relevant information about our activities.
-            </p>
-
-            <div className="member-info-item">
-              <FaChurch aria-hidden="true" />
-              <div>
-                <strong>Fellowship</strong>
-                <span>Deeper Life Corpers Fellowship</span>
-              </div>
-            </div>
-
-            <div className="member-info-item">
-              <FaMapMarkerAlt aria-hidden="true" />
-              <div>
-                <strong>District</strong>
-                <span>Ogun Central</span>
-              </div>
-            </div>
-
-            <div className="member-info-item">
-              <FaGraduationCap aria-hidden="true" />
-              <div>
-                <strong>Our Purpose</strong>
-                <span>Growing together in faith and service</span>
-              </div>
-            </div>
-
-            <div className="member-verse">
-              <span>“</span>
-              <p>
-                And let us consider one another to provoke unto love and to
-                good works.
-              </p>
-              <strong>Hebrews 10:24</strong>
-            </div>
-          </aside>
-
-          <div className="member-form-card">
-            <div className="member-form-heading">
-              <span>MEMBER REGISTRATION</span>
-              <h2>Your Information</h2>
-              <p>Fields marked with * are required.</p>
-            </div>
-
-            <form className="member-form" onSubmit={handleSubmit}>
-              <div className="member-form-grid">
-                <div className="member-field">
-                  <label htmlFor="name">Full Name *</label>
-                  <div className="member-input-wrap">
-                    <FaUser aria-hidden="true" />
-                    <input
-                      type="text"
-                      id="name"
-                      placeholder="Enter your full name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      autoComplete="name"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="member-field">
-                  <label htmlFor="dob">Date of Birth *</label>
-                  <div className="member-input-wrap">
-                    <FaCalendarAlt aria-hidden="true" />
-                    <input
-                      type="date"
-                      id="dob"
-                      value={formData.dob}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="member-field">
-                  <label htmlFor="email">Email Address *</label>
-                  <div className="member-input-wrap">
-                    <FaEnvelope aria-hidden="true" />
-                    <input
-                      type="email"
-                      id="email"
-                      placeholder="you@example.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      autoComplete="email"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="member-field">
-                  <label htmlFor="phone">Phone Number *</label>
-                  <div className="member-input-wrap">
-                    <FaPhoneAlt aria-hidden="true" />
-                    <input
-                      type="tel"
-                      id="phone"
-                      placeholder="e.g. 08012345678"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      autoComplete="tel"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="member-field">
-                  <label htmlFor="gender">Gender *</label>
-                  <select
-                    id="gender"
-                    value={formData.gender}
-                    onChange={handleChange}
-                    required
-                  >
-                    <option value="">Select gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                  </select>
-                </div>
-
-                <div className="member-field">
-                  <label htmlFor="denomination">Denomination</label>
-                  <div className="member-input-wrap">
-                    <FaChurch aria-hidden="true" />
-                    <input
-                      type="text"
-                      id="denomination"
-                      placeholder="Enter your denomination"
-                      value={formData.denomination}
-                      onChange={handleChange}
-                    />
-                  </div>
-                </div>
-
-                <div className="member-field member-field-full">
-                  <label htmlFor="ppa">
-                    Place of Primary Assignment (PPA) *
-                  </label>
-                  <div className="member-input-wrap">
-                    <FaMapMarkerAlt aria-hidden="true" />
-                    <input
-                      type="text"
-                      id="ppa"
-                      placeholder="Enter your PPA"
-                      value={formData.ppa}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="member-field">
-                  <label htmlFor="localGov">
-                    Local Government Area Deployed To *
-                  </label>
-                  <input
-                    type="text"
-                    id="localGov"
-                    placeholder="Enter your LGA"
-                    value={formData.localGov}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-
-                <div className="member-field">
-                  <label htmlFor="stateOfOrigin">State of Origin *</label>
-                  <input
-                    type="text"
-                    id="stateOfOrigin"
-                    placeholder="Enter your state"
-                    value={formData.stateOfOrigin}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-
-                <div className="member-field member-field-full">
-                  <label htmlFor="course">Course of Study *</label>
-                  <div className="member-input-wrap">
-                    <FaGraduationCap aria-hidden="true" />
-                    <input
-                      type="text"
-                      id="course"
-                      placeholder="Enter your course of study"
-                      value={formData.course}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="member-field member-field-full">
-                  <label htmlFor="address">Residential Address</label>
-                  <div className="member-input-wrap">
-                    <FaMapMarkerAlt aria-hidden="true" />
-                    <input
-                      type="text"
-                      id="address"
-                      placeholder="Enter your residential address"
-                      value={formData.address}
-                      onChange={handleChange}
-                      autoComplete="street-address"
-                    />
-                  </div>
-                </div>
-
-                <div className="member-field member-field-full">
-                  <label htmlFor="message">Additional Information</label>
-                  <textarea
-                    id="message"
-                    rows="4"
-                    placeholder="Anything else you would like us to know?"
-                    value={formData.message}
-                    onChange={handleChange}
-                  />
-                </div>
-              </div>
-
-              <div className="member-privacy-note">
-                <FaInfoCircle aria-hidden="true" />
-                <p>
-                  Please provide accurate information. Your details should be
-                  handled confidentially and accessed only by authorized
-                  fellowship personnel.
-                </p>
-              </div>
-
-              {status && (
-                <div className="member-form-status" role="status">
-                  {status}
-                </div>
-              )}
-
-              <button type="submit" className="member-submit-btn">
-                Submit Information <FaPaperPlane aria-hidden="true" />
-              </button>
-            </form>
+        <form onSubmit={handleSubmit} noValidate>
+          <h2>Personal Information</h2>
+          <div className="dlcf-form-grid">
+            {input("name", "Full name")}
+            {input("date_of_birth", "Date of birth", "date", true, { max: new Date().toISOString().slice(0, 10) })}
+            {input("email", "Email address", "email")}
+            {input("phone_number", "Phone number", "tel", true, { maxLength: 30 })}
+            {select("gender", "Gender", ["Male", "Female"])}
+            {input("denomination", "Denomination")}
           </div>
-        </div>
+
+          <h2>NYSC Information</h2>
+          <div className="dlcf-form-grid">
+            {select("batch", "Batch", ["Batch A", "Batch B", "Batch C"])}
+            {input("year", "Year", "number", true, { min: 2000, max: 2200 })}
+            {select("stream", "Stream", ["Stream I", "Stream II", "Stream III"])}
+            {input("ppa", "Place of Primary Assignment (PPA)")}
+            {input("local_government_deployed_to", "Local government deployed to")}
+            {input("state_of_origin", "State of origin")}
+            {input("course_of_study", "Course of study")}
+          </div>
+
+          <h2>Contact and Additional Details</h2>
+          <div className="dlcf-form-grid">
+            <label className="dlcf-form-field dlcf-form-full">
+              <span>Residential address *</span>
+              <textarea
+                name="residential_address"
+                value={form.residential_address}
+                onChange={handleChange}
+                rows="3"
+                required
+                aria-invalid={Boolean(fieldErrors.residential_address)}
+              />
+              {fieldErrors.residential_address && (
+                <small className="dlcf-field-error">{fieldErrors.residential_address}</small>
+              )}
+            </label>
+            <label className="dlcf-form-field dlcf-form-full">
+              <span>Additional information (optional)</span>
+              <textarea
+                name="additional_information"
+                value={form.additional_information}
+                onChange={handleChange}
+                rows="4"
+                maxLength="3000"
+                placeholder="Any other information you would like to provide"
+              />
+              {fieldErrors.additional_information && (
+                <small className="dlcf-field-error">{fieldErrors.additional_information}</small>
+              )}
+            </label>
+          </div>
+
+          {success && <p className="dlcf-form-success" role="status">{success}</p>}
+          {error && <p className="dlcf-form-error" role="alert">{error}</p>}
+
+          <button className="dlcf-form-submit" type="submit" disabled={submitting}>
+            {submitting ? "Submitting..." : "Submit Registration"}
+          </button>
+        </form>
       </section>
     </main>
   );
-};
-
-export default Form;
+}

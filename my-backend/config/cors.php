@@ -14,6 +14,7 @@ return [
 
     'allowed_origins' => [
         'http://localhost:3000',
+        'https://brass14.github.io',
     ],
 
     'allowed_origins_patterns' => [],
