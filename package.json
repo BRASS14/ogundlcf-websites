@@ -50,7 +50,8 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0"
+    "gh-pages": "^6.3.0",
+    "yaml": "^2.9.1"
   },
   "homepage": "https://brass14.github.io/ogundlcf-websites/"
 }
