@@ -18,7 +18,6 @@ import {
     FaVideo,
     FaImages,
     FaComments,
-    FaEnvelope,
     FaClipboardList,
     FaUserPlus,
     FaUserShield,
